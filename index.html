@@ -4,61 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raul Andrei Duia · Portfolio coming soon</title>
-  <meta name="description" content="Raul Andrei Duia: Full-Stack & Game Developer, PC & IT Specialist. Portfolio coming soon.">
+  <meta name="description" content="Raul Andrei Duia: Full-Stack & Game Developer, PC & IT Specialist. Portfolio coming soon. Start a project.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a100b'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' fill='%23c4342f' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0e0a08; --card1: #2b1a11; --card2: #120c09; --text: #f1e6d3; --muted: #c9a27a;
       --faint: #9c8670; --accent: #a3262a; --accent-hi: #c4342f; --stitch: rgba(181,131,90,.5); --border: #4a2c1d;
+      --field: rgba(0,0,0,.28); --ok: #7fb069; --err: #e06c5f;
     }
     @media (prefers-color-scheme: light) {
       :root {
         --bg: #f6efe5; --card1: #fbf6ef; --card2: #eadbc7; --text: #1d130d; --muted: #6b3f26;
-        --faint: #8a6a50; --accent: #8b1a1a; --accent-hi: #a3262a; --stitch: rgba(107,63,38,.45); --border: #c9a27a;
+        --faint: #7a5c44; --accent: #8b1a1a; --accent-hi: #a3262a; --stitch: rgba(107,63,38,.45); --border: #c9a27a;
+        --field: rgba(255,255,255,.7); --ok: #3d6b2a; --err: #a3262a;
       }
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      display: grid; place-items: center; padding: 24px;
+      margin: 0; min-height: 100vh; padding: 24px; display: grid; justify-items: center; align-content: center; gap: 24px;
       background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), var(--bg);
       color: var(--text); font: 16px/1.6 "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
     }
-    main {
-      width: min(640px, 100%); padding: clamp(28px, 6vw, 56px); border-radius: 22px; position: relative;
+    .card {
+      width: min(640px, 100%); padding: clamp(28px, 6vw, 52px); border-radius: 22px; position: relative;
       background: linear-gradient(135deg, var(--card1), var(--card2)); border: 2px solid var(--border);
       box-shadow: 0 20px 60px rgba(0,0,0,.35);
     }
-    main::before {
+    .card::before {
       content: ""; position: absolute; inset: 12px; border-radius: 14px;
       border: 2px dashed var(--stitch); pointer-events: none;
     }
+    .card > * { position: relative; }
     .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-hi); }
     h1 { margin: 10px 0 4px; font-size: clamp(32px, 7vw, 48px); line-height: 1.1; }
+    h2 { margin: 8px 0 6px; font-size: clamp(24px, 5vw, 30px); line-height: 1.2; }
     .title { margin: 0 0 22px; color: var(--muted); font-weight: 600; font-size: clamp(16px, 3.5vw, 19px); }
     p { margin: 0 0 14px; }
     .bar { width: 56px; height: 5px; border-radius: 3px; background: var(--accent); margin: 26px 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; position: relative; }
-    a.btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
-      font-weight: 700; text-decoration: none; transition: transform .15s ease, filter .15s ease;
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
+      font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer; border: 0;
+      transition: transform .15s ease, filter .15s ease;
     }
-    a.btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-    a.btn:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--muted); outline-offset: 2px; }
     .primary { background: var(--accent); color: #fff; }
-    .ghost { border: 2px solid var(--border); color: var(--text); }
-    small { display: block; margin-top: 14px; color: var(--faint); font-size: 13px; position: relative; }
+    .ghost { border: 2px solid var(--border); color: var(--text); background: transparent; }
+    .link { color: var(--muted); font-weight: 600; }
+    small, .hint { display: block; color: var(--faint); font-size: 13px; }
     .lang { position: absolute; top: 26px; right: 30px; font-size: 13px; z-index: 1; }
     .lang button { background: none; border: 0; padding: 2px 4px; color: var(--faint); cursor: pointer; font: inherit; }
     .lang button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
-    [data-lang] { display: none; } html[lang="en"] [data-lang="en"], html[lang="ro"] [data-lang="ro"] { display: revert; }
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"], html[lang="ro"] [data-lang="ro"] { display: revert; }
+
+    form { display: grid; gap: 16px; margin-top: 20px; }
+    .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+    .opt { color: var(--faint); font-weight: 400; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--field); color: var(--text); font-family: inherit; font-size: 16px; line-height: 1.4;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    select option { color: #1d130d; background: #fbf6ef; }
+    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .status { min-height: 1.4em; margin: 0; font-weight: 600; }
+    .status.ok { color: var(--ok); } .status.err { color: var(--err); }
+    .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
     @media (max-width: 420px) { .lang { position: relative; top: auto; right: auto; text-align: right; margin: -8px -8px 8px 0; } }
-    @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
 </head>
 <body>
-  <main>
+  <main class="card">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>·<button type="button" data-set="ro" aria-pressed="false">RO</button>
     </div>
@@ -78,29 +102,118 @@
     <div class="bar" aria-hidden="true"></div>
 
     <div class="actions">
-      <a class="btn primary" href="https://github.com/raul1805/raul1805/issues/new?template=project-request.yml">
-        <span data-lang="en">Start a project</span><span data-lang="ro">Începe un proiect</span>
-      </a>
-      <a class="btn ghost" href="https://github.com/raul1805">
-        <span data-lang="en">See my projects</span><span data-lang="ro">Vezi proiectele</span>
-      </a>
+      <a class="btn primary" href="#contact"><span data-lang="en">Start a project</span><span data-lang="ro">Începe un proiect</span></a>
+      <a class="btn ghost" href="https://github.com/raul1805"><span data-lang="en">See my projects</span><span data-lang="ro">Vezi proiectele</span></a>
     </div>
-    <small data-lang="en">The project form opens on GitHub (a free GitHub account is needed). Requests are public, so don't include private details.</small>
-    <small data-lang="ro">Formularul se deschide pe GitHub (e nevoie de un cont GitHub gratuit). Cererile sunt publice, deci nu include date private.</small>
   </main>
+
+  <section class="card" id="contact" aria-labelledby="contact-title">
+    <span class="tag" data-lang="en">Start a project</span>
+    <span class="tag" data-lang="ro">Începe un proiect</span>
+    <h2 id="contact-title"><span data-lang="en">Tell me what you need</span><span data-lang="ro">Spune-mi de ce ai nevoie</span></h2>
+    <p data-lang="en">Fill in the form and I'll get back to you by email, usually within 1–2 days.</p>
+    <p data-lang="ro">Completează formularul și îți răspund pe email, de obicei în 1–2 zile.</p>
+
+    <form id="project-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="2cdeba29-6490-4a53-89cd-cb70ad9d8839">
+      <input type="hidden" name="subject" value="New project request from raul1805.github.io">
+      <input type="hidden" name="from_name" value="raul1805.github.io">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="row">
+        <label><span><span data-lang="en">Name</span><span data-lang="ro">Nume</span></span>
+          <input type="text" name="name" autocomplete="name" required maxlength="120">
+        </label>
+        <label><span>Email</span>
+          <input type="email" name="email" autocomplete="email" required maxlength="200">
+        </label>
+      </div>
+
+      <label><span><span data-lang="en">What do you need?</span><span data-lang="ro">De ce ai nevoie?</span></span>
+        <select name="service" required>
+          <option value="" data-en="Choose a service" data-ro="Alege un serviciu">Choose a service</option>
+          <option data-en="Website" data-ro="Site web">Website</option>
+          <option data-en="Web app" data-ro="Aplicație web">Web app</option>
+          <option data-en="Mobile app" data-ro="Aplicație mobilă">Mobile app</option>
+          <option data-en="PC app" data-ro="Aplicație PC">PC app</option>
+          <option data-en="Game (PC or mobile)" data-ro="Joc (PC sau mobil)">Game (PC or mobile)</option>
+          <option data-en="Design (web, app or game)" data-ro="Design (web, aplicație sau joc)">Design (web, app or game)</option>
+          <option data-en="Consulting" data-ro="Consultanță">Consulting</option>
+          <option data-en="Hosting & maintenance" data-ro="Găzduire și mentenanță">Hosting &amp; maintenance</option>
+          <option data-en="OS install or upgrade" data-ro="Instalare sau upgrade sistem de operare">OS install or upgrade</option>
+          <option data-en="Software setup" data-ro="Instalare software">Software setup</option>
+          <option data-en="PC build or upgrade" data-ro="Configurație sau upgrade PC">PC build or upgrade</option>
+          <option data-en="Something else" data-ro="Altceva">Something else</option>
+        </select>
+      </label>
+
+      <label><span><span data-lang="en">Describe your project</span><span data-lang="ro">Descrie proiectul</span></span>
+        <textarea name="message" required maxlength="5000"></textarea>
+        <span class="hint" data-lang="en">What should it do, who is it for, and any examples you like.</span>
+        <span class="hint" data-lang="ro">Ce trebuie să facă, pentru cine este și exemple care îți plac.</span>
+      </label>
+
+      <div class="row">
+        <label><span><span data-lang="en">Timeline</span><span data-lang="ro">Termen</span> <span class="opt">(<span data-lang="en">optional</span><span data-lang="ro">opțional</span>)</span></span>
+          <input type="text" name="timeline" maxlength="120">
+        </label>
+        <label><span><span data-lang="en">Budget</span><span data-lang="ro">Buget</span> <span class="opt">(<span data-lang="en">optional</span><span data-lang="ro">opțional</span>)</span></span>
+          <input type="text" name="budget" maxlength="120">
+        </label>
+      </div>
+      <input type="hidden" name="language" value="English">
+
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+
+      <div class="actions" style="margin-top:0">
+        <button class="btn primary" type="submit" id="send-btn"><span data-lang="en">Send request</span><span data-lang="ro">Trimite cererea</span></button>
+        <a class="link" data-lang="en" href="mailto:raulit.1805@gmail.com?subject=Project%20request&amp;body=Hi%20Raul%2C%0A%0AWhat%20I%20need%20%28website%20/%20app%20/%20game%20/%20PC%20/%20other%29%3A%0A%0ADescription%3A%0A%0ATimeline%3A%0A%0ABudget%20%28optional%29%3A%0A%0AThanks%2C%0A">or email me</a>
+        <a class="link" data-lang="ro" href="mailto:raulit.1805@gmail.com?subject=Cerere%20de%20proiect&amp;body=Salut%20Raul%2C%0A%0ADe%20ce%20am%20nevoie%20%28site%20/%20aplica%C8%9Bie%20/%20joc%20/%20PC%20/%20altceva%29%3A%0A%0ADescriere%3A%0A%0ATermen%3A%0A%0ABuget%20%28op%C8%9Bional%29%3A%0A%0AMul%C8%9Bumesc%2C%0A">sau trimite-mi un email</a>
+      </div>
+    </form>
+  </section>
 
   <script>
     (function () {
       var root = document.documentElement, btns = document.querySelectorAll('.lang button');
+      var form = document.getElementById('project-form'), status = document.getElementById('form-status');
+      var sendBtn = document.getElementById('send-btn');
+      var T = {
+        en: { title: 'Portfolio coming soon', sending: 'Sending…', ok: 'Thanks! Your request was sent. I\'ll reply by email soon.',
+              err: 'Something went wrong. Please try again or use "or email me".', missing: 'Please fill in your name, a valid email, the service and a description.' },
+        ro: { title: 'Portofoliu în curând', sending: 'Se trimite…', ok: 'Mulțumesc! Cererea a fost trimisă. Îți răspund curând pe email.',
+              err: 'Ceva n-a mers. Încearcă din nou sau folosește „trimite-mi un email”.', missing: 'Te rog completează numele, un email valid, serviciul și descrierea.' }
+      };
+      function lang() { return root.lang === 'ro' ? 'ro' : 'en'; }
       function set(l) {
         root.lang = l;
         btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
-        document.title = 'Raul Andrei Duia · ' + (l === 'ro' ? 'Portofoliu în curând' : 'Portfolio coming soon');
+        document.title = 'Raul Andrei Duia · ' + T[l].title;
+        form.querySelectorAll('option[data-en]').forEach(function (o) { o.textContent = o.dataset[l]; });
+        form.elements.language.value = l === 'ro' ? 'Română' : 'English';
         try { localStorage.setItem('lang', l); } catch (e) {}
       }
       btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
       var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
       set(saved || ((navigator.language || '').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en'));
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var l = lang();
+        if (!form.checkValidity()) { status.className = 'status err'; status.textContent = T[l].missing; return; }
+        if (form.elements.botcheck.checked) return;
+        status.className = 'status'; status.textContent = T[l].sending; sendBtn.disabled = true;
+        var data = Object.fromEntries(new FormData(form));
+        delete data.botcheck;
+        fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success !== false }; }); })
+          .then(function (res) {
+            if (res.ok) { status.className = 'status ok'; status.textContent = T[l].ok; form.reset(); set(l); }
+            else { status.className = 'status err'; status.textContent = T[l].err; }
+          })
+          .catch(function () { status.className = 'status err'; status.textContent = T[l].err; })
+          .finally(function () { sendBtn.disabled = false; });
+      });
     })();
   </script>
 </body>
