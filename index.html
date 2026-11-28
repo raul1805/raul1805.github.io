@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raul Andrei Duia · Portfolio coming soon</title>
+  <meta name="description" content="Raul Andrei Duia: Full-Stack & Game Developer, PC & IT Specialist. Portfolio coming soon.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a100b'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' fill='%23c4342f' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0e0a08; --card1: #2b1a11; --card2: #120c09; --text: #f1e6d3; --muted: #c9a27a;
+      --faint: #9c8670; --accent: #a3262a; --accent-hi: #c4342f; --stitch: rgba(181,131,90,.5); --border: #4a2c1d;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6efe5; --card1: #fbf6ef; --card2: #eadbc7; --text: #1d130d; --muted: #6b3f26;
+        --faint: #8a6a50; --accent: #8b1a1a; --accent-hi: #a3262a; --stitch: rgba(107,63,38,.45); --border: #c9a27a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), var(--bg);
+      color: var(--text); font: 16px/1.6 "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    main {
+      width: min(640px, 100%); padding: clamp(28px, 6vw, 56px); border-radius: 22px; position: relative;
+      background: linear-gradient(135deg, var(--card1), var(--card2)); border: 2px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    main::before {
+      content: ""; position: absolute; inset: 12px; border-radius: 14px;
+      border: 2px dashed var(--stitch); pointer-events: none;
+    }
+    .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-hi); }
+    h1 { margin: 10px 0 4px; font-size: clamp(32px, 7vw, 48px); line-height: 1.1; }
+    .title { margin: 0 0 22px; color: var(--muted); font-weight: 600; font-size: clamp(16px, 3.5vw, 19px); }
+    p { margin: 0 0 14px; }
+    .bar { width: 56px; height: 5px; border-radius: 3px; background: var(--accent); margin: 26px 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; position: relative; }
+    a.btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px;
+      font-weight: 700; text-decoration: none; transition: transform .15s ease, filter .15s ease;
+    }
+    a.btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    a.btn:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { border: 2px solid var(--border); color: var(--text); }
+    small { display: block; margin-top: 14px; color: var(--faint); font-size: 13px; position: relative; }
+    .lang { position: absolute; top: 26px; right: 30px; font-size: 13px; z-index: 1; }
+    .lang button { background: none; border: 0; padding: 2px 4px; color: var(--faint); cursor: pointer; font: inherit; }
+    .lang button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+    [data-lang] { display: none; } html[lang="en"] [data-lang="en"], html[lang="ro"] [data-lang="ro"] { display: revert; }
+    @media (max-width: 420px) { .lang { position: relative; top: auto; right: auto; text-align: right; margin: -8px -8px 8px 0; } }
+    @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>·<button type="button" data-set="ro" aria-pressed="false">RO</button>
+    </div>
+
+    <span class="tag" data-lang="en">Portfolio coming soon</span>
+    <span class="tag" data-lang="ro">Portofoliu în curând</span>
+
+    <h1>Raul Andrei Duia</h1>
+    <p class="title" data-lang="en">Full-Stack &amp; Game Developer · PC &amp; IT Specialist</p>
+    <p class="title" data-lang="ro">Dezvoltator Full-Stack &amp; Jocuri · Specialist PC &amp; IT</p>
+
+    <p data-lang="en">Websites, apps and games, from the first idea to launch and support. PC builds, upgrades and IT setup too.</p>
+    <p data-lang="ro">Site-uri, aplicații și jocuri, de la prima idee până la lansare și suport. Plus configurații PC, upgrade-uri și instalări IT.</p>
+    <p data-lang="en">My full portfolio is on the way. Until then, you can try my projects or tell me about yours.</p>
+    <p data-lang="ro">Portofoliul complet este pe drum. Până atunci, poți încerca proiectele mele sau îmi poți spune despre al tău.</p>
+
+    <div class="bar" aria-hidden="true"></div>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/raul1805/raul1805/issues/new?template=project-request.yml">
+        <span data-lang="en">Start a project</span><span data-lang="ro">Începe un proiect</span>
+      </a>
+      <a class="btn ghost" href="https://github.com/raul1805">
+        <span data-lang="en">See my projects</span><span data-lang="ro">Vezi proiectele</span>
+      </a>
+    </div>
+    <small data-lang="en">The project form opens on GitHub (a free GitHub account is needed). Requests are public, so don't include private details.</small>
+    <small data-lang="ro">Formularul se deschide pe GitHub (e nevoie de un cont GitHub gratuit). Cererile sunt publice, deci nu include date private.</small>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btns = document.querySelectorAll('.lang button');
+      function set(l) {
+        root.lang = l;
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+        document.title = 'Raul Andrei Duia · ' + (l === 'ro' ? 'Portofoliu în curând' : 'Portfolio coming soon');
+        try { localStorage.setItem('lang', l); } catch (e) {}
+      }
+      btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+      var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+      set(saved || ((navigator.language || '').toLowerCase().indexOf('ro') === 0 ? 'ro' : 'en'));
+    })();
+  </script>
+</body>
+</html>
