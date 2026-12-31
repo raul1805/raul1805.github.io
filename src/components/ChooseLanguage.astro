@@ -1,0 +1,20 @@
+---
+// Only on `/`. Runs before anything is drawn, so the English page doesn't flash first.
+---
+
+<script is:inline>
+  (() => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('portfolio.lang');
+    } catch {}
+    // A link inside the site to the English page is a choice, also when storage is blocked. The demos share this
+    // address but aren't part of the site.
+    const from = document.referrer ? new URL(document.referrer) : null;
+    const inside = from && from.origin === location.origin && !/^\/[^/]+-demo\//.test(from.pathname);
+    if (inside) return;
+    if (saved === 'ro' || (!saved && /^ro\b/i.test(navigator.language))) {
+      location.replace('/ro/' + location.search + location.hash);
+    }
+  })();
+</script>

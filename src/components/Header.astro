@@ -1,0 +1,72 @@
+---
+import { pagePath, texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  name: string;
+}
+const { lang, path, name } = Astro.props;
+const t = texts[lang];
+const other: Lang = lang === 'en' ? 'ro' : 'en';
+const home = pagePath(lang, '/');
+const sections = ['about', 'services', 'projects', 'contact'] as const;
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="name" href={home}>{name}</a>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
+    <nav id="menu" aria-label={t.mainNav}>
+      <ul>
+        {sections.map((id) => <li><a href={`${home}#${id}`}>{t[id]}</a></li>)}
+        <li><a id="switch" href={pagePath(other, path)} lang={other} hreflang={other}>{t.switchTo}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const open = (yes: boolean) => button.setAttribute('aria-expanded', String(yes));
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  button.addEventListener('click', () => open(!isOpen()));
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) open(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      open(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('header')) open(false);
+  });
+
+  /** The section the visitor is looking at: the one in the address if it is on screen, else the last one that started. */
+  function currentSection(): string {
+    const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
+    const onScreen = (el: HTMLElement) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      return top < innerHeight && bottom > 0;
+    };
+    const inAddress = sections.find((el) => `#${el.id}` === location.hash);
+    if (inAddress && onScreen(inAddress)) return location.hash;
+    const started = sections.filter((el) => el.getBoundingClientRect().top < innerHeight / 2).at(-1);
+    return started ? `#${started.id}` : '';
+  }
+
+  const languageSwitch = document.querySelector<HTMLAnchorElement>('#switch')!;
+  languageSwitch.addEventListener('click', () => {
+    try {
+      localStorage.setItem('portfolio.lang', languageSwitch.lang);
+    } catch {
+      // Storage is blocked: the link still works, only the choice isn't remembered.
+    }
+    languageSwitch.search = location.search;
+    languageSwitch.hash = currentSection();
+  });
+</script>

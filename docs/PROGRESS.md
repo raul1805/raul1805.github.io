@@ -14,12 +14,12 @@ PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-001, after the owner says "start T-001". It has no questions for the owner.
+Next step: T-002, after the owner says "start T-002" and answers its question (font and colour samples).
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
-| T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | To do |
+| T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | To do |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -46,6 +46,10 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-001 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/1).
+- 2026-12-31: T-001: `npm audit` reports 5 problems (2 high) in `svgo`, a part of Astro that only runs at build time on our own files. The offered fix goes back to Astro 5, so it isn't applied. Check again at T-011.
+- 2026-12-31: T-001: On the laptop, Windows blocks Playwright's own visible Chromium. Visible tests use Edge (`channel: 'msedge'`) and Firefox; hidden Chromium works.
+- 2026-12-31: For T-011: Playwright's WebKit on Windows skips every link with Tab, also on a plain page without our code (Alt+Tab doesn't help), so three keyboard tests can't pass there. The keyboard on a real Safari is not tested.
 - 2026-12-31: The owner approved the plan.
 - 2026-12-31: Project setup done. GitHub Pages serves the `live` branch (commit 7e92851, the same page as before). `/#contact` was checked on the real address at 375 and 1280 px.
 - 2026-12-31: No access to private repositories. Approved cards are copied to the public demo repositories.

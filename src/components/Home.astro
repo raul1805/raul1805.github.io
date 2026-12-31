@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const email = 'raulit.1805@gmail.com';
+---
+
+<Page lang={lang} path="/">
+  <div class="wrap">
+    <h1>Raul Andrei Duia</h1>
+    <p>{t.title}</p>
+    {
+      (['about', 'services', 'projects'] as const).map((id) => (
+        <section id={id} aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`}>{t[id]}</h2>
+          <p>{t.comingSoon}</p>
+        </section>
+      ))
+    }
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">{t.contact}</h2>
+      <p>{t.contactText} <a href={`mailto:${email}`}>{email}</a></p>
+    </section>
+  </div>
+</Page>

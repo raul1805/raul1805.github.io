@@ -7,4 +7,8 @@ The new site, in English and Romanian, is being built here. Until it is released
 - Plan: [docs/TASKS.md](docs/TASKS.md)
 - Progress: [docs/PROGRESS.md](docs/PROGRESS.md)
 
+## Commands
+
+`npm ci` once, then `npm run dev` (local site), `npm run check` (types and missing texts), `npm run build`, `npm test` (browser tests; run `npx playwright install chromium` once).
+
 © 2026 Raul Andrei Duia. All rights reserved.
