@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-007  Status: Awaiting approval  Branch: task/T-007-contact-reviews
-Step: 3 of 3 done.
-PR: https://github.com/raul1805/raul1805.github.io/pull/10
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner checks both forms, then `/approve` or corrections for T-007.
+Next step: the owner's notes for the first devlog post, then "Start T-008".
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -25,7 +25,7 @@ Next step: the owner checks both forms, then `/approve` or corrections for T-007
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
-| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Awaiting approval |
+| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Done |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -45,7 +45,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 1. Photo and CV files (T-005, T-011)
 2. Skills: used in projects or learning (T-005)
 3. Notes for the first devlog post (T-008)
-4. Web3Forms settings (owner stop in T-007) and Cloudflare account (owner stop in T-009)
+4. Web3Forms data agreement annex: to be signed before T-012. Cloudflare account (owner stop in T-009)
 5. The 404 game (T-010)
 
 ## Decisions and notes

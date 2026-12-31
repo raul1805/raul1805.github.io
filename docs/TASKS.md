@@ -198,7 +198,7 @@
 - What the owner checks: The Bifalist page and texts
 
 ## T-007: Contact form and reviews [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
