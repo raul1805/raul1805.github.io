@@ -150,8 +150,28 @@
 - Test method: Website; all sizes, with and without photo and CV
 - What the owner checks: The text and the skills list
 
+## FIX-003: Round RO | EN language button [💻📱 Laptop + Phone]
+- Status: Awaiting approval
+- Milestone: M2
+- Device: 💻📱 Laptop + Phone
+- Recommended model: Sonnet
+- Size: S
+- Depends on: T-005
+- Requirements: R-005
+- Files: `src/components/Header.astro`, `src/styles/base.css`, `tests/frame.spec.ts`
+- Description and purpose: The owner did not like the plain "Română" / "English" link.
+- Acceptance criteria:
+  - [x] One rounded button shows "RO | EN" and changes the language when pressed
+  - [x] The language of the page is lighter, the other one darker, and both stay readable
+- Ask the owner before starting: none
+- Internal steps:
+  1. The button, with its test
+  2. All tests again in every browser
+- Test method: Website
+- What the owner checks: How the button looks
+
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: To do
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -176,7 +196,7 @@
 - What the owner checks: The Bifalist page and texts
 
 ## T-007: Contact form and reviews [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: To do
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -203,7 +223,7 @@
 - What the owner checks: Both forms; you change the Web3Forms settings and create the private Google Sheet
 
 ## T-008: Devlog, links page, footer and tip button [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: To do
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -226,7 +246,7 @@
 - What the owner checks: The first post; that every link opens the right profile
 
 ## T-009: Privacy, statistics, security policy and search engines [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: To do
 - Milestone: M3
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -250,7 +270,7 @@
 - What the owner checks: The privacy pages; you create the Cloudflare site entry
 
 ## T-010: Glitchy 404 page with a tiny game [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: To do
 - Milestone: M3
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -271,7 +291,7 @@
 - What the owner checks: The game on your phone
 
 ## T-011: Final content, speed and full browser test [💻 Laptop only]
-- Status: In progress
+- Status: To do
 - Milestone: M3
 - Device: 💻 Laptop only
 - Recommended model: Opus
@@ -295,7 +315,7 @@
 - What the owner checks: OTP-2, the whole site
 
 ## T-012: Release [💻 Laptop only]
-- Status: In progress
+- Status: To do
 - Milestone: M3
 - Device: 💻 Laptop only
 - Recommended model: Opus

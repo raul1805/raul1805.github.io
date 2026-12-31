@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: FIX-003  Status: Awaiting approval  Branch: task/FIX-003-language-button
+Step: 2 of 2 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-006, after the owner says "start T-006".
+Next step: the owner checks the language button, then `/approve`. After that T-006, after "start T-006".
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -39,6 +39,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 |---|---|---|---|---|
 | FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
 | FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
+| FIX-003 | The owner wants a round "RO \| EN" language button | Low | Awaiting approval | |
 
 ## Open questions
 1. Photo and CV files (T-005, T-011)

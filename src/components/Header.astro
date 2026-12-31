@@ -21,7 +21,11 @@ const sections = ['about', 'services', 'projects', 'contact'] as const;
     <nav id="menu" aria-label={t.mainNav}>
       <ul>
         {sections.map((id) => <li><a href={`${home}#${id}`}>{id === 'about' && <Photo size={32} alt="" />}{t[id]}</a></li>)}
-        <li><a id="switch" href={pagePath(other, path)} lang={other} hreflang={other}>{t.switchTo}</a></li>
+        <li>
+          <a id="switch" href={pagePath(other, path)} lang={other} hreflang={other} aria-label={`RO | EN, ${t.switchTo}`}>
+            <span class:list={{ on: lang === 'ro' }}>RO</span>|<span class:list={{ on: lang === 'en' }}>EN</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </div></div>
