@@ -4,6 +4,7 @@ import About from './About.astro';
 import Field from './Field.astro';
 import HowItWorks from './HowItWorks.astro';
 import MessageForm from './MessageForm.astro';
+import Reviews from './Reviews.astro';
 import Services from './Services.astro';
 import Showcase from './Showcase.astro';
 import Skills from './Skills.astro';
@@ -38,6 +39,7 @@ const t = texts[lang];
         <span>App Store: {t.comingSoon.toLowerCase()}</span>
       </p>
     </section>
+    <Reviews lang={lang} />
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">{t.contact}</h2>
       <div class="card glass">

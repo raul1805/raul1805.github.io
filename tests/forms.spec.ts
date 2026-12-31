@@ -148,3 +148,51 @@ test.describe('without JavaScript', () => {
     expect(sent[0]).toMatchObject({ name: 'Ana Test', topic: 'Întrebare' });
   });
 });
+
+const reviews = [
+  { path: '/', page: '/review/', none: 'No reviews yet.', leave: 'Leave a review', code: 'The code from me', name: 'Name', project: 'The project we worked on', review: 'Your review', consent: /I agree that my name/, send: 'Send the review', ok: 'only after I check and approve it', tick: 'Please tick this box' },
+  { path: '/ro/', page: '/ro/review/', none: 'Încă nu sunt recenzii.', leave: 'Lasă o recenzie', code: 'Codul primit de la mine', name: 'Nume', project: 'Proiectul la care am lucrat împreună', review: 'Recenzia ta', consent: /Sunt de acord ca numele meu/, send: 'Trimite recenzia', ok: 'doar după ce o verific și o aprob', tick: 'Te rog bifează căsuța' },
+];
+
+for (const r of reviews) {
+  test(`${r.page}: all fields and the consent are needed, then the review is sent`, async ({ page }) => {
+    await page.goto(r.path);
+    await expect(page.locator('#reviews')).toContainText(r.none);
+    await page.locator('#reviews').getByRole('link', { name: r.leave }).click();
+    await expect(page).toHaveURL((url) => url.pathname === r.page);
+    const form = page.locator('#review-form');
+    const send = form.getByRole('button', { name: r.send });
+    await expect(form.getByLabel(r.consent)).not.toBeChecked();
+    await send.click();
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(5);
+    await form.getByLabel(r.code).fill('made-up');
+    await form.getByLabel(r.name, { exact: true }).fill('Ana Test');
+    await form.getByLabel(r.project).fill('Sample');
+    await form.getByLabel(r.review).fill('Totul a mers bine.');
+    await send.click();
+    await expect(form.getByLabel(r.consent)).toHaveAccessibleDescription(new RegExp(r.tick));
+    expect(sent).toEqual([]);
+    await form.getByLabel(r.consent).check();
+    await send.click();
+    await expect(form.getByRole('status')).toContainText(r.ok); // the same words for any code
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ subject: 'Review from raul1805.github.io', code: 'made-up', name: 'Ana Test', project: 'Sample', review: 'Totul a mers bine.', consent: 'yes' });
+  });
+}
+
+test('the review page fits every screen, without accessibility errors', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const { page: path } of reviews) {
+    for (const width of [305, 375, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      for (const size of ['100%', '200%']) {
+        await page.addStyleTag({ content: `html { font-size: ${size} !important; }` });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} ${width} ${size}`).toBe(0);
+      }
+    }
+    await page.reload();
+    await page.locator('#review-form').getByRole('button').click();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+});

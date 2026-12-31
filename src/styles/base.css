@@ -155,7 +155,7 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .your-logo { display: grid; place-items: center; max-width: 30rem; min-height: 10rem; padding: 1rem; border: 2px dashed var(--accent); border-radius: 1rem; font: 700 1.5rem/1.2 var(--head); text-align: center; }
 .shots figcaption { margin-top: 0.5rem; color: var(--muted); }
 
-.message-form { display: grid; gap: 1.1rem; max-width: 46rem; }
+.message-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 46rem; }
 .message-form > p { margin: 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.1rem; }
 .field { min-width: 0; }
@@ -163,6 +163,13 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .field :is(input:not([type='checkbox']), textarea) { display: block; width: 100%; padding: 0.7rem 0.9rem; border: 1px solid #b08a58; border-radius: 0.75rem; background: var(--solid); color: var(--text); font: inherit; }
 .field textarea { resize: vertical; }
 .field [aria-invalid='true'] { border: 2px solid #ff9d8a; }
+.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.75rem; align-items: start; }
+.consent input { width: 1.5rem; height: 1.5rem; margin: 0.1rem 0 0; accent-color: var(--accent); }
+.consent label { margin: 0; font-weight: 400; }
+.consent .error { grid-column: 2; }
+.review { margin: 0 0 1.5rem; }
+.review blockquote { margin: 0 0 0.35rem; white-space: pre-line; }
+.review figcaption { color: var(--accent-text); font-weight: 650; }
 .error { margin: 0.35rem 0 0; color: #ffb3a3; font-weight: 600; }
 .error:empty, .form-status:empty { display: none; }
 .form-status { font-weight: 650; }

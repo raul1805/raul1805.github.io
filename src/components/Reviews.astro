@@ -1,0 +1,26 @@
+---
+import { reviews } from '../data/reviews';
+import { pagePath, texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<section id="reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">{t.reviews}</h2>
+  <div class="card glass">
+    {reviews.length === 0 && <p>{t.noReviews}</p>}
+    {
+      reviews.map(({ name, project, text, lang: written }) => (
+        <figure class="review">
+          <blockquote lang={written}>{text}</blockquote>
+          <figcaption>
+            {name}, {project}
+          </figcaption>
+        </figure>
+      ))
+    }
+    <p>{t.reviewsChecked}</p>
+    <p><a class="button" href={pagePath(lang, '/review/')}>{t.leaveReview}</a></p>
+  </div>
+</section>
