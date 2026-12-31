@@ -2,21 +2,22 @@
 
 Only for people you really worked with. **Never write a real code in this repository, in a pull request or in a chat.** The codes live only in your private Google Sheet.
 
-## Once: create the sheet
-1. Open https://sheets.new and name it "Review codes". Don't share it with anyone.
-2. In the first row write: `Code`, `Person`, `Project`, `Created`, `Used`.
-
-## For every person
-1. Make a random code. On the laptop, open PowerShell and run:
+## Once: fill the sheet with codes
+1. `node scripts/review-codes.mjs` makes 50 random codes with their links, in the git-ignored file `private/review-codes.tsv`. It never shows them.
+2. Copy the file without opening it. In PowerShell, in the project folder:
 
    ```powershell
-   $a='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; $b=[byte[]]::new(12); [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); (-join ($b | % { $a[$_ % 31] })) -replace '(.{4})(.{4})(.{4})','$1-$2-$3'
+   Get-Content -Raw private\review-codes.tsv | Set-Clipboard
    ```
 
-2. Add a row to the sheet: the code, the person, the project and today's date. Leave `Used` empty.
-3. Send the person their link, with the code at the end:
-   - English: `https://raul1805.github.io/review/#code=XXXX-XXXX-XXXX`
-   - Romanian: `https://raul1805.github.io/ro/review/#code=XXXX-XXXX-XXXX`
+3. In your private Google Sheet "Review codes", click cell A1 and press Ctrl+V. Don't share the sheet with anyone.
+4. Delete `private/review-codes.tsv`. The sheet is now the only list.
+
+When the codes run out, do the same again, but paste under the last row and delete the repeated first line.
+
+## For every person
+1. In the first free row, write the person, the project and today's date.
+2. Send them the link from the same row: `Link RO` or `Link EN`. The code is already in it.
 
 ## When the email "Review from raul1805.github.io" arrives
 1. Look for the code in the sheet. If it is missing or already used, ignore the review. Don't tell the sender why.

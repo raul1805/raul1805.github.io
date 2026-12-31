@@ -15,8 +15,8 @@ Work stops at that point. The owner gets the link and the exact steps, makes the
 
 | Setting | Link | Task |
 |---|---|---|
-| Web3Forms: keep messages 30 days | https://web3forms.com/login | T-007 |
-| Web3Forms: data agreement annex | https://web3forms.com/dpa | T-007 |
+| Web3Forms: keep messages 30 days | https://web3forms.com/login | T-007, done 2026-12-31 |
+| Web3Forms: data agreement annex | https://web3forms.com/dpa | T-007: requested by email 2026-12-31; must be signed before T-012 |
 | Cloudflare: add the site, copy the public token | https://dash.cloudflare.com | T-009 |
 
 Never requested: access to private repositories.

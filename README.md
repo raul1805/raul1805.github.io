@@ -13,4 +13,6 @@ The new site, in English and Romanian, is being built here. Until it is released
 
 Photo: `src/assets/photo.jpg` (or `.png`, `.webp`). CVs: `public/cv/raul-andrei-duia-cv-en.pdf` and `-ro.pdf`, without address, phone number or current company. Each appears on the site by itself once its file exists.
 
+Reviews: [docs/REVIEWS.md](docs/REVIEWS.md).
+
 © 2026 Raul Andrei Duia. All rights reserved.

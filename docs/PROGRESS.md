@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-007  Status: In progress  Branch: task/T-007-contact-reviews
-Step: 3 of 3 done. Waiting for the owner's Web3Forms settings and the Google Sheet; then final report and approval.
+Task: T-007  Status: Awaiting approval  Branch: task/T-007-contact-reviews
+Step: 3 of 3 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: finish T-007
+Next step: the owner checks both forms, then `/approve` or corrections for T-007.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -25,7 +25,7 @@ Next step: finish T-007
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
-| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | In progress |
+| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Awaiting approval |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -49,6 +49,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-007: The owner set 30 days in Web3Forms, asked for the data agreement annex by email and made the private sheet. The owner does not want to make review codes by hand, so `scripts/review-codes.mjs` makes 50 at once, in a private file.
 - 2026-12-31: T-006 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/9).
 - 2026-12-31: T-006: The owner wants the demo to open in a new tab; the rest of the task is fine.
 - 2026-12-31: T-006: Tests build the site with 0, 1, 2 and 5 made-up projects (`tests/sites.mjs`, ports 4330 to 4335). The site shows no real project until the Bifalist card is published in `bifalist-demo`, which needs the owner's yes.

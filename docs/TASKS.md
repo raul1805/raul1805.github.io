@@ -198,7 +198,7 @@
 - What the owner checks: The Bifalist page and texts
 
 ## T-007: Contact form and reviews [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Awaiting approval
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -208,14 +208,14 @@
 - Files: `src/components/`, `src/pages/review`, `src/data/reviews`, `docs/REVIEWS.md`
 - Description and purpose: Keeps the existing contact address working and adds reviews that can't be faked easily.
 - Acceptance criteria:
-  - [ ] `/#contact` opens the form in both languages on phone and desktop
-  - [ ] Contact form: name, email, topic, message, with clear messages for missing fields, success and failure; the text isn't lost on failure
-  - [ ] Reviews section says there are none yet, explains how they are checked and has the button
-  - [ ] Review form needs all fields and consent; a personal link fills in the code and then clears it from the address
-  - [ ] The page never says if a code is valid
-  - [ ] `docs/REVIEWS.md` explains the steps, without real codes
-  - [ ] No test sends a real message
-  - [ ] Owner stop: work pauses, the owner gets the Web3Forms link and steps (keep messages 30 days, data agreement), and work continues only after the owner says it is done
+  - [x] `/#contact` opens the form in both languages on phone and desktop
+  - [x] Contact form: name, email, topic, message, with clear messages for missing fields, success and failure; the text isn't lost on failure
+  - [x] Reviews section says there are none yet, explains how they are checked and has the button
+  - [x] Review form needs all fields and consent; a personal link fills in the code and then clears it from the address
+  - [x] The page never says if a code is valid
+  - [x] `docs/REVIEWS.md` explains the steps, without real codes
+  - [x] No test sends a real message
+  - [x] Owner stop: work pauses, the owner gets the Web3Forms link and steps (keep messages 30 days, data agreement), and work continues only after the owner says it is done
 - Ask the owner before starting: none (the owner stop comes during step 3)
 - Internal steps:
   1. Contact form and `#contact`
