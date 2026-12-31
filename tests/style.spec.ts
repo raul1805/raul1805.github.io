@@ -141,3 +141,38 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#contact .card')).toHaveCSS('opacity', '1');
   });
 });
+
+test('FIX-001: on a very short screen every menu link can be reached', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 }); // a 1280 x 1024 screen at 400% zoom
+  await page.goto('/ro/');
+  await page.getByRole('button', { name: 'Meniu' }).click();
+  await page.mouse.move(150, 200);
+  await page.mouse.wheel(0, 600);
+  await expect(page.locator('#switch')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => scrollY), 'the page behind stays in place').toBe(0);
+  await page.locator('#menu a[href$="#contact"]').click();
+  await expect(page.locator('#contact h2')).toBeInViewport();
+});
+
+test('FIX-001: text at 200% fits on a phone', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/ro/');
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
+});
+
+test('FIX-001: a printed page has dark text and every card', async ({ page }) => {
+  await page.goto('/');
+  await page.emulateMedia({ media: 'print' });
+  const pale = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('.name, h1, h2, p, .button, footer')]
+      .filter((el) => el.checkVisibility())
+      .filter((el) => getComputedStyle(el).color.match(/\d+/g)!.slice(0, 3).some((c) => Number(c) > 90))
+      .map((el) => el.textContent!.trim()),
+  );
+  expect(pale).toEqual([]);
+  for (const glass of await page.locator('.glass').all()) await expect(glass).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  for (const card of await page.locator('.card').all()) await expect(card).toHaveCSS('opacity', '1');
+});

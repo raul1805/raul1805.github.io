@@ -82,7 +82,7 @@
 - What the owner checks: Nothing special; the report shows what was read
 
 ## FIX-001: Short screens, enlarged text and printing [💻📱 Laptop + Phone]
-- Status: To do
+- Status: Awaiting approval
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -92,9 +92,9 @@
 - Files: `src/styles/base.css`, `tests/`
 - Description and purpose: Problems P-1 to P-3 from `docs/TEST_REPORT.md`.
 - Acceptance criteria:
-  - [ ] At 320 × 256 px every menu link can be reached with mouse, touch and keyboard
-  - [ ] No sideways scrolling at 320 and 375 px with text at 200%
-  - [ ] A printed page has dark text and shows every card
+  - [x] At 320 × 256 px every menu link can be reached with mouse, touch and keyboard
+  - [x] No sideways scrolling at 320 and 375 px with text at 200%
+  - [x] A printed page has dark text and shows every card
 - Ask the owner before starting: none
 - Internal steps:
   1. The three fixes, each with a test that fails before it
