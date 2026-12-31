@@ -155,7 +155,7 @@ test('FIX-001: on a very short screen every menu link can be reached', async ({ 
 });
 
 test('FIX-001: text at 200% fits on a phone', async ({ page }) => {
-  for (const width of [320, 375]) {
+  for (const width of [305, 320, 375]) { // 305: a 320 px window with a scroll bar
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/ro/');
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });

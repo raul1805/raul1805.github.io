@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-005  Status: In progress  Branch: task/T-005-about-skills-cv
-Step: 3 of 3 done. Final test and pull request left.
+Task: T-005  Status: Awaiting approval  Branch: task/T-005-about-skills-cv
+Step: 3 of 3 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: finish T-005
+Next step: the owner checks the texts in both languages, then `/approve` or corrections for T-005.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -23,7 +23,7 @@ Next step: finish T-005
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Done |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
-| T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | In progress |
+| T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Awaiting approval |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
 | T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -48,6 +48,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-005: The owner approved the split of the technologies into used and learning (`src/data/skills.ts`).
 - 2026-12-31: T-004 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/6).
 - 2026-12-31: T-004: The owner approved the texts of the landing top, services and steps in both languages. They are in `src/data/services.ts` and `src/i18n/`.
 - 2026-12-31: FIX-001 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/5). Milestone M1 is complete.

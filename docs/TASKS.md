@@ -126,7 +126,7 @@
 - What the owner checks: The texts in both languages
 
 ## T-005: About me, skills, certificates and CV [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Awaiting approval
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -136,12 +136,12 @@
 - Files: `src/components/`, `src/data/skills`, `src/i18n/`
 - Description and purpose: The part for recruiters. Works with or without the photo and CV.
 - Acceptance criteria:
-  - [ ] Approved About text and title in both languages; photo space beside the text, above it on phones
-  - [ ] The round photo in the menu opens About; without a photo it shows RD
-  - [ ] Skills marked "learning" or "used in projects", as the owner answered
-  - [ ] Certificates show "Being updated" / "În curs de actualizare"
-  - [ ] Each CV shows "coming soon" until its file exists; LinkedIn is linked
-  - [ ] A check refuses photos with hidden data such as location
+  - [x] Approved About text and title in both languages; photo space beside the text, above it on phones
+  - [x] The round photo in the menu opens About; without a photo it shows RD
+  - [x] Skills marked "learning" or "used in projects", as the owner answered
+  - [x] Certificates show "Being updated" / "În curs de actualizare"
+  - [x] Each CV shows "coming soon" until its file exists; LinkedIn is linked
+  - [x] A check refuses photos with hidden data such as location
 - Ask the owner before starting: Which technologies have you used in projects and which are you learning?
 - Internal steps:
   1. About section and the round menu photo
