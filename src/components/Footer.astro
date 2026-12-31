@@ -1,0 +1,36 @@
+---
+import { groups, links } from '../data/links';
+import { pagePath, texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  name: string;
+}
+const { lang, name } = Astro.props;
+const t = texts[lang];
+---
+
+<footer class="wrap">
+  <div class="link-groups">
+    <div>
+      <p id="footer-site">{t.site}</p>
+      <ul aria-labelledby="footer-site">
+        <li><a href={pagePath(lang, '/devlog/')}>{t.devlog}</a></li>
+        <li><a href={pagePath(lang, '/links/')}>{t.allLinks}</a></li>
+      </ul>
+    </div>
+    {
+      groups.map((group) => (
+        <div>
+          <p id={`footer-${group}`}>{t.linkGroups[group]}</p>
+          <ul aria-labelledby={`footer-${group}`}>
+            {links[group].map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <!-- `aria-disabled`, not `disabled`: it stays reachable with the keyboard, so screen readers announce it. -->
+  <p><button type="button" class="button tip" aria-disabled="true">{t.tip} ({t.comingSoon.toLowerCase()})</button></p>
+  <p>© {new Date().getFullYear()} {name}. {t.rights}</p>
+</footer>

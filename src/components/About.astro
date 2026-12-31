@@ -1,6 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import Photo from './Photo.astro';
+import { linkedin } from '../data/links';
 import { texts, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -39,7 +40,7 @@ const cvs = (['en', 'ro'] as const).map((language) => {
             ),
           )
         }
-        <a class="button" href="https://www.linkedin.com/in/raul-andrei-duia-273159336/">LinkedIn</a>
+        <a class="button" href={linkedin}>LinkedIn</a>
       </p>
     </div>
   </div>

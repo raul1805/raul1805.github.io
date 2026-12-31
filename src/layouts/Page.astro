@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ChooseLanguage from '../components/ChooseLanguage.astro';
 import { texts, type Lang } from '../i18n';
@@ -30,6 +31,6 @@ const name = 'Raul Andrei Duia';
     <a class="skip" href="#main">{t.skip}</a>
     <Header lang={lang} path={path} name={name} />
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="wrap">© {new Date().getFullYear()} {name}. {t.rights}</footer>
+    <Footer lang={lang} name={name} />
   </body>
 </html>

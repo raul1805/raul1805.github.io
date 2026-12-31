@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-008  Status: In progress  Branch: task/T-008-devlog-links
-Step: 2 of 3 done. Resume from step 3: links page, footer and tip button.
+Step: 3 of 3 done. Browser tests, screenshots and report.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008

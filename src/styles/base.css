@@ -182,7 +182,16 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .posts h2 { margin: 0; font-size: 1.4rem; }
 .post { overflow-wrap: anywhere; }
 
-footer { padding-block: 2rem; color: var(--muted); }
+.link-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.link-groups h2 { margin-top: 0; }
+.link-groups ul { margin: 0; padding: 0; list-style: none; }
+.link-groups .button { display: block; margin-top: 0.75rem; font-weight: 400; }
+
+footer { margin-top: 3rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+footer .link-groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+footer .link-groups p { margin: 0 0 0.35rem; font-weight: 650; }
+footer li a { display: inline-block; padding-block: 0.3rem; }
+.tip, .tip:hover { border-style: dashed; background: none; cursor: not-allowed; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   html, .slides { scroll-behavior: smooth; }
