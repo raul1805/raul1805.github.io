@@ -8,18 +8,18 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-001  Status: In progress  Branch: task/T-001-site-skeleton
-Step: 4 of 4 done. Waiting for the GitHub check, then the final test and the pull request.
+Task: T-001  Status: Awaiting approval  Branch: task/T-001-site-skeleton
+Step: 4 of 4 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: finish T-001
+Next step: the owner checks the menu and the language switch, then `/approve` or corrections for T-001.
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
-| T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | In progress |
+| T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Awaiting approval |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | To do |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -46,6 +46,9 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-001: `npm audit` reports 5 problems (2 high) in `svgo`, a part of Astro that only runs at build time on our own files. The offered fix goes back to Astro 5, so it isn't applied. Check again at T-011.
+- 2026-12-31: T-001: On the laptop, Windows blocks Playwright's own visible Chromium. Visible tests use Edge (`channel: 'msedge'`) and Firefox; hidden Chromium works.
+- 2026-12-31: For T-011: Safari skips links with Tab by default (Option+Tab reaches them), so the three keyboard tests need `Alt+Tab` on WebKit.
 - 2026-12-31: The owner approved the plan.
 - 2026-12-31: Project setup done. GitHub Pages serves the `live` branch (commit 7e92851, the same page as before). `/#contact` was checked on the real address at 375 and 1280 px.
 - 2026-12-31: No access to private repositories. Approved cards are copied to the public demo repositories.

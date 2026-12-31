@@ -9,7 +9,7 @@
 "Project setup" is the last part of `/new-project`: this plan goes into the repository, the `live` branch is created and, after the owner's yes, GitHub Pages is switched to it (R-070).
 
 ## T-001: Site skeleton, languages and automatic checks [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Awaiting approval
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -19,11 +19,11 @@
 - Files: `package.json`, `astro.config.mjs`, `src/i18n/`, `src/layouts/`, `src/pages/`, `tests/`, `.github/workflows/check.yml`
 - Description and purpose: A working empty site in both languages, with every later change checked automatically.
 - Acceptance criteria:
-  - [ ] `/` and `/ro/` build and show header, menu, language switch, skip link and footer
-  - [ ] The switch keeps the page and section; a Romanian browser is sent to `/ro/` with `#` and `?` kept; a saved choice wins; without JavaScript `/` is English
-  - [ ] The phone menu works with touch and keyboard
-  - [ ] A missing text in one language fails the type check
-  - [ ] Every push runs type check, build, browser tests and axe; outside actions are fixed by commit
+  - [x] `/` and `/ro/` build and show header, menu, language switch, skip link and footer
+  - [x] The switch keeps the page and section; a Romanian browser is sent to `/ro/` with `#` and `?` kept; a saved choice wins; without JavaScript `/` is English
+  - [x] The phone menu works with touch and keyboard
+  - [x] A missing text in one language fails the type check
+  - [x] Every push runs type check, build, browser tests and axe; outside actions are fixed by commit
 - Ask the owner before starting: none
 - Internal steps:
   1. Astro project, versions checked again, build works
