@@ -96,3 +96,93 @@ test('saves the cards and pictures, and removes old ones', async () => {
     await rm(folder, { recursive: true });
   }
 });
+
+/** [what is wrong, text to replace, replacement, part of the message] */
+const refused = [
+  ['missing name', '- **Name:** Sample Shop\n', '', '"Name" is missing'],
+  ['missing Romanian description', /- \*\*Descriere.*\n/, '', '"Descriere" is missing'],
+  ['missing Romanian part', /# Romanian[^]*/, '', '"Descriere" is missing'],
+  ['missing features', /## Features[^]*?(?=## Tech)/, '', '"Features" is missing'],
+  ['missing technologies', /## Technologies[^]*?(?=## Screen)/, '', '"Technologies" is empty'],
+  ['missing screenshots', /## Screenshots[^]*?(?=## Client)/, '', '"Screenshots" is missing'],
+  ['missing links', /## Links[^]*?(?=# Romanian)/, '', '"Links" is missing'],
+  ['no demo link', /- Demo.*\n/, '', 'no Demo'],
+  ['a feature without translation', '- A doua funcție\n', '', '"Features" has 2 lines and "Funcții" has 1'],
+  ['screenshot without translation', ' | Prima pagină pe desktop', '', 'English text | Romanian text'],
+  ['unknown category', 'website', 'casino', '"Category" must be'],
+  ['inherited object name as type', 'Sellable', 'constructor', '"Type" must be'],
+  ['not released', 'Live (demo 1.0.0)', 'Planning', '"Status" must start with'],
+  ['status that only looks released', 'Live (demo 1.0.0)', 'Lively', '"Status" must start with'],
+  ['client versions on another type', 'Sellable', 'Personal', 'only for the type Sellable'],
+  ['unknown field', '- **Name:**', '- **Price:** 10\n- **Name:**', 'unknown field "Price"'],
+  ['unknown section', '## Links', '## Notes\n- private\n\n## Links', 'unknown section "Notes"'],
+  ['field twice', '- **Name:**', '- **Name:** Other\n- **Name:**', '"Name" appears twice'],
+  ['section twice', '## Links', '## Features\n- x\n\n## Links', '"Features" appears twice'],
+  ['loose text', '## Features', 'Some text\n\n## Features', 'expected "- **Field:** text"'],
+  ['HTML', 'First feature', '<img src=x onerror=alert(1)>', "HTML or hidden characters aren't allowed"],
+  ['HTML comment', '## Features', '<!-- private note -->\n## Features', "HTML or hidden characters aren't allowed"],
+  ['HTML code for a character', 'First feature', '&lt;script&gt;', 'plain text'],
+  ['Markdown link', 'First feature', '[click](//evil.example)', 'plain text'],
+  ['address in text', 'First feature', 'see https://evil.example', 'plain text'],
+  ['invisible character', 'First', 'Fi\u200Brst', "hidden characters aren't allowed"],
+  ['direction-changing character', 'First', 'Fi\u202Erst', "hidden characters aren't allowed"],
+  ['control character', 'First', 'Fi\u001B[31mrst', "hidden characters aren't allowed"],
+  ['very long text', 'First feature', 'a'.repeat(300), 'over 250 characters'],
+  ['very large card', 'First feature', 'a'.repeat(70_000), 'over 64 KB'],
+  ['too many lines', '- Second feature', '- x\n'.repeat(40), 'over 30 lines'],
+  ['foreign site', 'https://raul1805.github.io/sample-demo/', 'https://evil.example/sample-demo/', 'Demo must be an address on'],
+  ['similar site name', 'https://raul1805.github.io/sample-demo/', 'https://raul1805.github.io.evil.example/sample-demo/', 'Demo must be an address on'],
+  ['user name in address', 'https://raul1805.github.io/sample-demo/', 'https://raul1805.github.io@evil.example/sample-demo/', 'Demo must be an address on'],
+  ['script address', 'https://raul1805.github.io/sample-demo/', 'javascript:alert(1)', 'Demo must be an address on'],
+  ['no encryption', 'https://raul1805.github.io/sample-demo/', 'http://raul1805.github.io/sample-demo/', 'Demo must be an address on'],
+  ['other port', 'https://raul1805.github.io/sample-demo/', 'https://raul1805.github.io:8443/sample-demo/', 'Demo must be an address on'],
+  ['demo of another project', 'https://raul1805.github.io/sample-demo/', 'https://raul1805.github.io/bifalist-demo/', 'Demo must be under'],
+  ['demo that climbs out', 'https://raul1805.github.io/sample-demo/', 'https://raul1805.github.io/sample-demo/../x/', 'Demo must be an address on'],
+  ['private repository link', '- Contact: https://raul1805.github.io/#contact', '- Code: https://github.com/raul1805/sample', '"Links": expected'],
+  ['picture outside card/', 'card/desktop.png', '../secret.png', 'expected "- `card/name.png`'],
+  ['picture that climbs out', 'card/desktop.png', 'card/../../x.png', 'expected "- `card/name.png`'],
+  ['SVG picture', 'card/desktop.png', 'card/desktop.svg', 'expected "- `card/name.png`'],
+  ['picture from another site', 'card/desktop.png', 'https://evil.example/x.png', 'expected "- `card/name.png`'],
+];
+for (const [what, from, to, message] of refused) {
+  test(`refuses: ${what}`, () => {
+    const changed = sample.replace(from, () => to);
+    assert.notEqual(changed, sample, 'the test must change the card');
+    assert.throws(
+      () => readCard(changed, 'sample-demo'),
+      (error) => error.message.startsWith('sample-demo: PROJECT_CARD.md: ') && error.message.includes(message) || assert.fail(error.message),
+    );
+  });
+}
+
+const badFiles = [
+  ['a picture that is missing', { 'card/desktop.png': undefined }, "sample-demo/card/desktop.png: the card names this picture, but it doesn't exist"],
+  ['a web page named .png', { 'card/desktop.png': '<html><script>' }, "sample-demo/card/desktop.png: this isn't a PNG"],
+  ['a GIF named .png', { 'card/desktop.png': 'GIF89a' }, "this isn't a PNG"],
+  ['a JPEG named .png', { 'card/desktop.png': JPG }, 'the name says png, but the picture is jpg'],
+  ['a picture over 2 MB', { 'card/desktop.png': Buffer.concat([PNG, Buffer.alloc(2 * 1024 * 1024)]) }, 'the picture is over 2 MB'],
+  ['an empty card', { 'PROJECT_CARD.md': '' }, '"Category" is missing'],
+];
+for (const [what, change, message] of badFiles) {
+  test(`stops the build: ${what}`, async () => {
+    await assert.rejects(fetchCards(github({ ...goodFiles, ...change })), (error) => error.message.includes(message) || assert.fail(error.message));
+  });
+}
+
+test('tries again after a network problem, and stops if it stays', async () => {
+  const hub = github(goodFiles);
+  let failures = 2;
+  const shaky = async (...request) => {
+    if (failures-- > 0) throw new TypeError('fetch failed');
+    return hub.get(...request);
+  };
+  assert.equal((await fetchCards({ ...hub, get: shaky })).cards.length, 1);
+  let tries = 0;
+  const down = async () => (tries++, new Response('', { status: 503 }));
+  await assert.rejects(fetchCards({ ...hub, get: down }), /answer 503/);
+  assert.equal(tries, 3);
+  tries = 0;
+  const limited = async () => (tries++, new Response('', { status: 403 }));
+  await assert.rejects(fetchCards({ ...hub, get: limited }), /answer 403/);
+  assert.equal(tries, 1);
+});

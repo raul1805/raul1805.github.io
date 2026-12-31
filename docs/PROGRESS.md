@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-003  Status: In progress  Branch: task/T-003-project-cards
-Step: 1 of 3 done. Resume from step 2: tests with incomplete and harmful cards.
+Step: 2 of 3 done. Resume from step 3: connect the cards to `npm run build` and `check.yml`.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
