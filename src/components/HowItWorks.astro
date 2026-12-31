@@ -1,0 +1,25 @@
+---
+import { steps } from '../data/services';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<section id="how" aria-labelledby="how-title">
+  <h2 id="how-title">{t.how}</h2>
+  <p class="notice">{t.notice}</p>
+  <ol class="steps" role="list">
+    {
+      steps.map(({ [lang]: [title, text] }, i) => (
+        <li style={`--i: ${i}`}>
+          <span class="number" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
