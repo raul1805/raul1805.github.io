@@ -14,16 +14,16 @@ const sections = ['about', 'services', 'projects', 'contact'] as const;
 ---
 
 <header>
-  <div class="wrap bar">
+  <div class="wrap"><div class="bar glass">
     <a class="name" href={home}><span class="logo" aria-hidden="true">RD</span> {name}</a>
-    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
+    <button type="button" class="button" id="menu-button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
     <nav id="menu" aria-label={t.mainNav}>
       <ul>
         {sections.map((id) => <li><a href={`${home}#${id}`}>{t[id]}</a></li>)}
         <li><a id="switch" href={pagePath(other, path)} lang={other} hreflang={other}>{t.switchTo}</a></li>
       </ul>
     </nav>
-  </div>
+  </div></div>
 </header>
 
 <script>

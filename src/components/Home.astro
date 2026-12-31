@@ -17,13 +17,16 @@ const email = 'raulit.1805@gmail.com';
       (['about', 'services', 'projects'] as const).map((id) => (
         <section id={id} aria-labelledby={`${id}-title`}>
           <h2 id={`${id}-title`}>{t[id]}</h2>
-          <p>{t.comingSoon}</p>
+          <div class="card glass"><p>{t.comingSoon}</p></div>
         </section>
       ))
     }
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">{t.contact}</h2>
-      <p>{t.contactText} <a href={`mailto:${email}`}>{email}</a></p>
+      <div class="card glass">
+        <p>{t.contactText}</p>
+        <p><a class="button primary" href={`mailto:${email}`}>{email}</a></p>
+      </div>
     </section>
   </div>
 </Page>

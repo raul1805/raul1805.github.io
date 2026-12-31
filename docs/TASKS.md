@@ -130,7 +130,7 @@
 - What the owner checks: The text and the skills list
 
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus

@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-002  Status: In progress  Branch: task/T-002-visual-style
-Step: 1 of 3 done. Resume from step 2: glass cards, buttons and header with a solid fallback.
+Step: 2 of 3 done. Resume from step 3: glitch on the logo and name, and scroll animation, both off with reduced motion.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
