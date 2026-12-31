@@ -200,3 +200,13 @@ test('FIX-003: the header shows only RD, and the glitch is grey with red and blu
     expect(shadow).toMatch(/rgb\(255, 31, 68\).*rgb\(31, 123, 255\)/);
   }
 });
+
+test('there is space under the send button, the date of a post and the footer links', async ({ page }) => {
+  const gap = (above: string, below: string) =>
+    page.evaluate(([a, b]) => document.querySelector(b!)!.getBoundingClientRect().top - document.querySelector(a!)!.getBoundingClientRect().bottom, [above, below]);
+  await page.goto('/');
+  expect(await gap('#contact-form [type="submit"]', '#contact-form ~ p')).toBeGreaterThanOrEqual(16);
+  expect(await gap('footer .link-groups', '.tip')).toBeGreaterThanOrEqual(16);
+  await page.goto('/devlog/new-site/');
+  expect(await gap('time', '.kind + p')).toBeGreaterThanOrEqual(16);
+});

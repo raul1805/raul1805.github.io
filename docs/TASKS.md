@@ -225,7 +225,7 @@
 - What the owner checks: Both forms; you change the Web3Forms settings and create the private Google Sheet
 
 ## T-008: Devlog, links page, footer and tip button [💻📱 Laptop + Phone]
-- Status: To do
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -235,10 +235,10 @@
 - Files: `src/content/devlog/`, `src/pages/devlog/`, `src/pages/links`, footer
 - Description and purpose: Replaces Linktree and gives a place for short news.
 - Acceptance criteria:
-  - [ ] Posts are listed newest first, with a page in each language; a post missing one language fails the build; drafts stay hidden
-  - [ ] The links page has every link from `IDEA.md`, and nothing about partners or discounts
-  - [ ] Gaming links appear only on the links page and in the footer (checked by a test)
-  - [ ] The tip button says "coming soon" and does nothing
+  - [x] Posts are listed newest first, with a page in each language; a post missing one language fails the build; drafts stay hidden
+  - [x] The links page has every link from `IDEA.md`, and nothing about partners or discounts
+  - [x] Gaming links appear only on the links page and in the footer (checked by a test)
+  - [x] The tip button says "coming soon" and does nothing
 - Ask the owner before starting: What should the first devlog post say? A few notes are enough; I write the draft.
 - Internal steps:
   1. Devlog list and post pages

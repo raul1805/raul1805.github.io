@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { groups, links } from '../data/links';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<Page lang={lang} path="/links/" title={t.links}>
+  <div class="wrap page">
+    <h1>{t.links}</h1>
+    <p class="lead">{t.linksText}</p>
+    <div class="link-groups">
+      {
+        groups.map((group) => (
+          <section class="card glass" aria-labelledby={`links-${group}`}>
+            <h2 id={`links-${group}`}>{t.linkGroups[group]}</h2>
+            <ul>
+              {links[group].map(({ name, account, url }) => (
+                <li><a class="button" href={url}><strong>{name}</strong> {account}</a></li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Page>

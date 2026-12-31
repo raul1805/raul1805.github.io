@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import PostDate from './PostDate.astro';
+import type { Post } from '../data/devlog';
+import { pagePath, texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+const { lang, post } = Astro.props;
+const { title } = post[lang].data;
+const { Content } = await render(post[lang]);
+---
+
+<Page lang={lang} path={post.path} title={title}>
+  <article class="wrap page post">
+    <p><a href={pagePath(lang, '/devlog/')}>{texts[lang].allPosts}</a></p>
+    <h1>{title}</h1>
+    <PostDate lang={lang} date={post.date} />
+    <Content />
+  </article>
+</Page>
