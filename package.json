@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build",
+    "cards": "node scripts/fetch-cards.mjs",
+    "build": "npm run cards && astro build",
     "preview": "astro preview",
-    "test": "playwright test"
+    "test:cards": "node --test \"tests/cards/*.test.mjs\"",
+    "test": "npm run test:cards && playwright test"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

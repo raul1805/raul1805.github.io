@@ -58,7 +58,7 @@
 - What the owner checks: The look, on phone and laptop
 
 ## T-003: Project cards read automatically from public demo repositories [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Awaiting approval
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -68,11 +68,11 @@
 - Files: `scripts/fetch-cards.mjs`, `tests/cards/`, `.github/workflows/check.yml`
 - Description and purpose: New approved projects appear without changing the site. Cards are checked strictly.
 - Acceptance criteria:
-  - [ ] Finds every public `*-demo` repository with a card and skips the rest
-  - [ ] Reads all fields in both languages, and client versions for Sellable projects
-  - [ ] A missing field, unknown category, foreign link, HTML, wrong or too large image stops the build with a clear message
-  - [ ] Uses no stored key and can't reach private repositories
-  - [ ] The real Bifalist card passes, if it is already in `bifalist-demo`; otherwise this is noted in the report
+  - [x] Finds every public `*-demo` repository with a card and skips the rest
+  - [x] Reads all fields in both languages, and client versions for Sellable projects
+  - [x] A missing field, unknown category, foreign link, HTML, wrong or too large image stops the build with a clear message
+  - [x] Uses no stored key and can't reach private repositories
+  - [x] The real Bifalist card passes, if it is already in `bifalist-demo`; otherwise this is noted in the report
 - Ask the owner before starting: none
 - Internal steps:
   1. Find repositories and read a card, with a made-up test card

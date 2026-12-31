@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: 'http://localhost:4321', locale: 'en-US' },
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: 'npx astro build && npm run preview', // without the real cards, so the tests don't need the internet,
     url: 'http://localhost:4321',
     reuseExistingServer: false,
   },
