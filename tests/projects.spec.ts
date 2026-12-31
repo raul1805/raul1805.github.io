@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 /** The site built with this many made-up projects (tests/sites.mjs). */
 const site = (count: 0 | 1 | 2 | 5) => ({ baseURL: `http://localhost:${4330 + count}` });
@@ -114,3 +114,101 @@ test.describe('project pages', () => {
     }
   });
 });
+
+test.describe('one project', () => {
+  test.use(site(1));
+  test('is a large fixed card that opens its page', async ({ page }) => {
+    await page.goto('/ro/');
+    const section = page.locator('#projects');
+    await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Sample Shop']);
+    await expect(section.getByRole('button')).toHaveCount(0);
+    await section.getByRole('link', { name: 'Vezi proiectul: Sample Shop' }).click();
+    await expect(page).toHaveURL(/\/ro\/projects\/sample\/$/);
+  });
+});
+
+for (const count of [2, 5] as const) {
+  test.describe(`carousel with ${count} projects`, () => {
+    test.use(site(count));
+
+    /** Opens the carousel with a clock the test moves by hand. */
+    const open = async (page: Page) => {
+      await page.clock.install();
+      await page.goto('/');
+      await page.locator('.carousel').scrollIntoViewIfNeeded();
+      await page.mouse.move(0, 0);
+    };
+    const current = (page: Page) => page.locator('.slides').evaluate((el) => el.scrollLeft / el.clientWidth);
+    const at = (page: Page, slide: number) => expect.poll(() => current(page)).toBeCloseTo(slide, 1);
+
+    test('moves by itself through every project and starts again', async ({ page }) => {
+      await open(page);
+      for (let i = 1; i <= count; i++) {
+        await page.clock.runFor(6000);
+        await at(page, i % count);
+      }
+    });
+
+    test('stops with the button, on hover, on keyboard focus and with reduced motion', async ({ page }) => {
+      await open(page);
+      const button = page.locator('#pause');
+      const stays = async (why: string) => {
+        await page.clock.runFor(15_000);
+        await page.waitForTimeout(300);
+        expect(await current(page), why).toBe(0);
+      };
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await button.click();
+      await expect(button).toHaveText('Play');
+      await page.mouse.move(0, 0);
+      await stays('button');
+      await button.click();
+      await expect(button).toHaveText('Pause');
+      await stays('hover');
+      await page.mouse.move(0, 0);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(button).toBeFocused();
+      await stays('focus');
+      await button.blur();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await stays('reduced motion');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.clock.runFor(6000);
+      await at(page, 1);
+    });
+
+    test('the arrows change the project and stop the automatic movement', async ({ page }) => {
+      await open(page);
+      await page.getByRole('button', { name: 'Previous project' }).click();
+      await at(page, count - 1);
+      await page.getByRole('button', { name: 'Next project' }).click();
+      await at(page, 0);
+      await expect(page.locator('#pause')).toHaveText('Play');
+    });
+
+    test('fits every screen, without accessibility errors', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      for (const width of [305, 375, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/ro/');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}`).toBe(0);
+      }
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    });
+
+    test.describe('without JavaScript', () => {
+      test.use({ javaScriptEnabled: false });
+      test('is a list with every project', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.locator('.controls')).toBeHidden();
+        for (const slide of await page.locator('.slide').all()) {
+          await slide.scrollIntoViewIfNeeded();
+          const box = (await slide.boundingBox())!;
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(1280);
+        }
+      });
+    });
+  });
+}

@@ -3,7 +3,9 @@ import Page from '../layouts/Page.astro';
 import About from './About.astro';
 import HowItWorks from './HowItWorks.astro';
 import Services from './Services.astro';
+import Showcase from './Showcase.astro';
 import Skills from './Skills.astro';
+import { projects } from '../data/projects';
 import { pagePath, texts, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -28,11 +30,11 @@ const email = 'raulit.1805@gmail.com';
     <HowItWorks lang={lang} />
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">{t.projects}</h2>
-      <div class="card glass">
-        <p>{t.comingSoon}</p>
-        <p>App Store: {t.comingSoon.toLowerCase()}</p>
-        <p><a class="button" href={pagePath(lang, '/projects/')}>{t.allProjects}</a></p>
-      </div>
+      {projects.length > 0 ? <Showcase lang={lang} /> : <div class="card glass"><p>{t.comingSoon}</p></div>}
+      <p class="buttons">
+        <a class="button" href={pagePath(lang, '/projects/')}>{t.allProjects}</a>
+        <span>App Store: {t.comingSoon.toLowerCase()}</span>
+      </p>
     </section>
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">{t.contact}</h2>
