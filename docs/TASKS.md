@@ -126,7 +126,7 @@
 - What the owner checks: The texts in both languages
 
 ## T-005: About me, skills, certificates and CV [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
