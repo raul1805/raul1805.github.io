@@ -1,0 +1,51 @@
+---
+import Page from '../layouts/Page.astro';
+import Field from './Field.astro';
+import MessageForm from './MessageForm.astro';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<Page lang={lang} path="/review/" title={t.leaveReview}>
+  <div class="wrap page">
+    <h1>{t.leaveReview}</h1>
+    <p>{t.reviewsChecked}</p>
+    <div class="card glass">
+      <MessageForm lang={lang} id="review-form" subject="Review from raul1805.github.io" send={t.sendReview} sent={t.reviewSent} privacy={t.reviewPrivacy}>
+        <Field form="review" name="code" label={t.code} max={20} />
+        <div class="fields">
+          <Field form="review" name="name" label={t.name} max={120} autocomplete="name" />
+          <Field form="review" name="project" label={t.project} max={120} />
+        </div>
+        <Field form="review" name="review" label={t.review} max={2000} type="textarea" />
+        <div class="field consent">
+          <input type="checkbox" id="review-consent" name="consent" value="yes" required aria-describedby="review-consent-error" />
+          <label for="review-consent">{t.consent}</label>
+          <p class="error" id="review-consent-error"></p>
+        </div>
+      </MessageForm>
+    </div>
+  </div>
+</Page>
+
+<script>
+  // A personal link is /review/#code=XXXX-XXXX-XXXX. The part after # never reaches the server, and it leaves the
+  // address at once, so it isn't kept in a bookmark, a screenshot or a shared link.
+  const field = document.querySelector<HTMLInputElement>('#review-code')!;
+  const takeCode = () => {
+    const code = new URLSearchParams(location.hash.slice(1)).get('code');
+    if (code === null) return;
+    field.value = code.trim().slice(0, field.maxLength);
+    history.replaceState(null, '', location.pathname + location.search);
+  };
+  takeCode();
+  addEventListener('hashchange', takeCode);
+
+  // Changing the language opens another page, so the code goes along the same way. Runs after the switch's own listener.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('#switch');
+    if (link && field.value) link.hash = new URLSearchParams({ code: field.value }).toString();
+  });
+</script>

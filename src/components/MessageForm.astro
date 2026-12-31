@@ -1,0 +1,105 @@
+---
+// Sends its fields to the owner's email through Web3Forms. Without JavaScript the browser sends it the normal way.
+import { email, formKey } from '../data/contact';
+import { pagePath, texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  /** The subject of the email the owner gets. */
+  subject: string;
+  send: string;
+  sent: string;
+  privacy: string;
+}
+const { lang, id, subject, send, sent, privacy } = Astro.props;
+const t = texts[lang];
+---
+
+<form
+  class="message-form"
+  id={id}
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-required={t.formRequired}
+  data-email={t.formEmail}
+  data-consent={t.formConsent}
+  data-sending={t.formSending}
+  data-sent={sent}
+>
+  <input type="hidden" name="access_key" value={formKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="raul1805.github.io" />
+  <input type="hidden" name="language" value={lang} />
+  <!-- A trap for bots: people never see it. -->
+  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <slot />
+  <p class="small">{privacy} <a href={pagePath(lang, '/privacy/')}>{t.privacy}</a></p>
+  <p><button type="submit" class="button primary">{send}</button></p>
+  <p class="form-status" role="status"></p>
+  <template>{t.formFailed} <a href={`mailto:${email}`}>{email}</a></template>
+</form>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.message-form')) {
+    const words = form.dataset;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const failed = form.querySelector('template')!;
+    const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const fields = [...form.querySelectorAll<Field>('[required]')];
+    let sending = false;
+    form.noValidate = true; // the messages below replace the browser's own
+
+    /** Shows or clears the message of one field. */
+    const check = (field: Field) => {
+      let problem = '';
+      if (field.type === 'checkbox') problem = field.validity.valueMissing ? words.consent! : '';
+      else if (!field.value.trim()) problem = words.required!;
+      else if (!field.validity.valid) problem = words.email!;
+      field.setAttribute('aria-invalid', String(!!problem));
+      document.getElementById(`${field.id}-error`)!.textContent = problem;
+      return !problem;
+    };
+    for (const field of fields) {
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') check(field);
+      });
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      status.textContent = '';
+      const wrong = fields.filter((field) => !check(field));
+      if (wrong[0]) {
+        wrong[0].focus();
+        return;
+      }
+      const { botcheck, ...data } = Object.fromEntries(new FormData(form));
+      sending = true;
+      button.setAttribute('aria-disabled', 'true'); // not `disabled`, which would lose the keyboard focus
+      status.textContent = words.sending!;
+      let ok = false;
+      try {
+        if (botcheck) throw new Error('trap');
+        const answer = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(20_000),
+        });
+        ok = answer.ok && (await answer.json()).success === true;
+      } catch {
+        // No connection, no answer in time, or a bot: the same message, and the text stays in the form.
+      }
+      sending = false;
+      button.removeAttribute('aria-disabled');
+      if (ok) {
+        form.reset();
+        status.textContent = words.sent!;
+      } else status.replaceChildren(failed.content.cloneNode(true));
+    });
+  }
+</script>

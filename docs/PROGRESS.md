@@ -14,7 +14,7 @@ PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-007, after the owner says "start T-007". It stops for the Web3Forms settings only the owner can make.
+Next step: the owner's notes for the first devlog post, then "Start T-008".
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -25,7 +25,7 @@ Next step: T-007, after the owner says "start T-007". It stops for the Web3Forms
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
-| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
+| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Done |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -45,10 +45,11 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 1. Photo and CV files (T-005, T-011)
 2. Skills: used in projects or learning (T-005)
 3. Notes for the first devlog post (T-008)
-4. Web3Forms settings (owner stop in T-007) and Cloudflare account (owner stop in T-009)
+4. Web3Forms data agreement annex: to be signed before T-012. Cloudflare account (owner stop in T-009)
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-007: The owner set 30 days in Web3Forms, asked for the data agreement annex by email and made the private sheet. The owner does not want to make review codes by hand, so `scripts/review-codes.mjs` makes 50 at once, in a private file.
 - 2026-12-31: T-006 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/9).
 - 2026-12-31: T-006: The owner wants the demo to open in a new tab; the rest of the task is fine.
 - 2026-12-31: T-006: Tests build the site with 0, 1, 2 and 5 made-up projects (`tests/sites.mjs`, ports 4330 to 4335). The site shows no real project until the Bifalist card is published in `bifalist-demo`, which needs the owner's yes.

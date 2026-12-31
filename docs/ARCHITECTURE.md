@@ -66,8 +66,8 @@ A client project without a public demo needs its own decision through `/change`.
 - The form can't say whether a code is valid, because a public site can't keep a secret list. The owner checks the code in a private Google Sheet, marks it as used and then approves the review text.
 
 **Steps for a review:**
-1. After a collaboration, create a random 12-character code and add it to the private sheet with the project and date.
-2. Send the person their link.
+1. After a collaboration, take the next free code from the private sheet and add the person, the project and the date. The random 12-character codes are made in advance by `scripts/review-codes.mjs`.
+2. Send the person the link from the same row.
 3. When the email arrives, find the code. Unknown or used code: ignore the review.
 4. Mark the code as used. Approve or refuse the text.
 5. An approved review is added to `src/data/` in a normal task. The code never enters the repository.
