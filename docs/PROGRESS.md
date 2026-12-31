@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: FIX-003  Status: Awaiting approval  Branch: task/FIX-003-language-button
-Step: 2 of 2 done.
-PR: https://github.com/raul1805/raul1805.github.io/pull/8
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner checks the language button and the glitch, then `/approve`. After that T-006, after "start T-006".
+Next step: T-006, after the owner says "start T-006".
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -39,7 +39,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 |---|---|---|---|---|
 | FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
 | FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
-| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Awaiting approval | |
+| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Done | |
 
 ## Open questions
 1. Photo and CV files (T-005, T-011)
@@ -49,6 +49,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: FIX-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/8).
 - 2026-12-31: T-005 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/7).
 - 2026-12-31: T-005: The owner approved the split of the technologies into used and learning (`src/data/skills.ts`).
 - 2026-12-31: T-004 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/6).

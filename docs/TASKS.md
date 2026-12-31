@@ -151,7 +151,7 @@
 - What the owner checks: The text and the skills list
 
 ## FIX-003: Language button, header and glitch [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
