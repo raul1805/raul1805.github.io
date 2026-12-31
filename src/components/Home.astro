@@ -4,7 +4,7 @@ import About from './About.astro';
 import HowItWorks from './HowItWorks.astro';
 import Services from './Services.astro';
 import Skills from './Skills.astro';
-import { texts, type Lang } from '../i18n';
+import { pagePath, texts, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = texts[lang];
@@ -31,6 +31,7 @@ const email = 'raulit.1805@gmail.com';
       <div class="card glass">
         <p>{t.comingSoon}</p>
         <p>App Store: {t.comingSoon.toLowerCase()}</p>
+        <p><a class="button" href={pagePath(lang, '/projects/')}>{t.allProjects}</a></p>
       </div>
     </section>
     <section id="contact" aria-labelledby="contact-title">
