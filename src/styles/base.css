@@ -48,7 +48,7 @@ body::before {
 }
 .card { padding: clamp(1.25rem, 4vw, 2rem); }
 
-.button { display: inline-block; padding: 0.7rem 1.4rem; border: 1px solid var(--accent); border-radius: 99px; background: none; color: var(--accent-text); font: 650 1rem/1.4 var(--body); text-decoration: none; cursor: pointer; }
+.button { display: inline-block; padding: 0.7rem 1.4rem; border: 1px solid var(--accent); border-radius: 1.5rem; overflow-wrap: anywhere; background: none; color: var(--accent-text); font: 650 1rem/1.4 var(--body); text-decoration: none; cursor: pointer; }
 .button:hover { background: #eba43a26; }
 .button.primary { background: var(--accent); color: var(--bg); }
 .button.primary:hover { background: var(--accent-text); }
@@ -68,6 +68,7 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
 #menu-button { display: none; padding: 0.45rem 1.1rem; }
 
 @media (max-width: 48rem) {
+  .bar { max-height: calc(100dvh - 1rem); overflow-y: auto; overscroll-behavior: contain; } /* the open menu scrolls on short screens */
   .js #menu-button { display: block; }
   .js #menu { display: none; width: 100%; }
   .js #menu-button[aria-expanded='true'] + #menu { display: block; }
@@ -80,7 +81,7 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
 section { min-height: 60vh; padding-block: 2rem; }
 footer { padding-block: 2rem; color: var(--muted); }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
   /* Glitch: only on the RD logo and the site name. The real text stays still under two coloured copies.
@@ -98,6 +99,13 @@ footer { padding-block: 2rem; color: var(--muted); }
     /* Its own rule: in one rule the build merges view() into `animation`, which browsers reject. */
     main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 14rem); }
   }
+}
+@media print {
+  :root { color-scheme: light; --bg: #fff; --text: #000; --muted: #333; --accent-text: #000; --line: #999; }
+  body::before, nav, #menu-button, .skip { display: none !important; }
+  header { position: static; }
+  section { min-height: 0; }
+  .glass, header .glass, .button.primary { background: none; color: #000; }
 }
 @keyframes rise { from { opacity: 0; translate: 0 3rem; } }
 @keyframes glitch-a {
