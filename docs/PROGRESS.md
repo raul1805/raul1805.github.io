@@ -14,14 +14,14 @@ PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-003, after the owner says "start T-003". It has no questions for the owner.
+Next step: the test of milestone M1, after the owner's yes. Then T-004.
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
-| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
+| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Done |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
@@ -46,6 +46,9 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/3). All tasks of M1 are done.
+- 2026-12-31: T-003: The full card format, with client versions, is `tests/cards/sample.md`. A card is accepted only with a status that starts with Live or Finished, and with the same number of features in both languages.
+- 2026-12-31: T-003: `bifalist-demo` has no card yet, so the real build reads 0 projects. The prepared Bifalist card passes the checks locally.
 - 2026-12-31: T-002 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/2).
 - 2026-12-31: T-002: The owner chose style A "Whisky": Bricolage Grotesque for titles, Hanken Grotesk for text, amber on dark brown.
 - 2026-12-31: T-002: The glitch plays twice when a page opens and once on hover, not forever: WCAG 2.2.2 asks for a pause button when movement lasts over 5 seconds.
