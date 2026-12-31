@@ -15,6 +15,7 @@ const address = (page: Page) => {
 for (const p of pages) {
   for (const width of widths) {
     test(`${p.lang} ${width}px: page frame, no sideways scroll, no accessibility errors`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' }); // measures the finished page, not a card halfway through its animation
       await page.setViewportSize({ width, height: 800 });
       await page.goto(p.path);
       await expect(page.locator('html')).toHaveAttribute('lang', p.lang);

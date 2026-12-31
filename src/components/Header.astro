@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import { pagePath, texts, type Lang } from '../i18n';
 
 interface Props {
@@ -19,7 +20,7 @@ const sections = ['about', 'services', 'projects', 'contact'] as const;
     <button type="button" class="button" id="menu-button" aria-expanded="false" aria-controls="menu">{t.menu}</button>
     <nav id="menu" aria-label={t.mainNav}>
       <ul>
-        {sections.map((id) => <li><a href={`${home}#${id}`}>{t[id]}</a></li>)}
+        {sections.map((id) => <li><a href={`${home}#${id}`}>{id === 'about' && <Photo size={32} alt="" />}{t[id]}</a></li>)}
         <li><a id="switch" href={pagePath(other, path)} lang={other} hreflang={other}>{t.switchTo}</a></li>
       </ul>
     </nav>

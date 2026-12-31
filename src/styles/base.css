@@ -63,7 +63,7 @@ header { position: sticky; top: 0.5rem; z-index: 1; margin-top: 0.5rem; }
 .name { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.6rem; color: var(--text); font-weight: 650; text-decoration: none; }
 .logo { color: var(--accent); font: 800 1.4rem/1 var(--head); letter-spacing: -0.04em; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
-nav a { display: block; padding-block: 0.6rem; color: var(--muted); text-decoration: none; }
+nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.8rem; color: var(--muted); text-decoration: none; }
 nav a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.3em; }
 #menu-button { display: none; padding: 0.45rem 1.1rem; }
 
@@ -78,9 +78,22 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
 .hero { padding-block: clamp(4rem, 14vh, 9rem) clamp(2rem, 6vh, 4rem); }
 .title { display: inline-block; }
 .hero p { font-size: 1.2rem; max-width: 42ch; }
-.hero .job { color: var(--accent-text); font-weight: 600; }
-.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-section { min-height: 60vh; padding-block: 2rem; }
+.job { color: var(--accent-text); font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
+section { padding-block: clamp(2rem, 6vw, 4rem); }
+/* The owner's photo, or RD until there is one. */
+.photo { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--accent); border-radius: 50%; background: var(--solid); color: var(--accent); font: 800 0.8rem/1 var(--head); object-fit: cover; }
+.about { display: grid; gap: 1.5rem 2.5rem; }
+.about > div { min-width: 0; }
+.about .photo { width: min(16rem, 60vw); height: auto; aspect-ratio: 1; font-size: 4.5rem; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+:is(.about, .skills) dl { margin: 0; }
+:is(.about, .skills) dt { color: var(--accent-text); font-weight: 650; }
+:is(.about, .skills) dd { margin: 0 0 0.75rem; max-width: 65ch; }
+@media (min-width: 48rem) { .about { grid-template-columns: auto 1fr; align-items: center; } }
+
+.about .buttons { margin-top: 1.25rem; max-width: none; gap: 0.75rem 1.5rem; }
+
 /* Said clearly wherever services are described. */
 .notice { width: fit-content; margin-bottom: 1.5rem; padding: 0.6rem 1.1rem; border: 1px solid var(--accent); border-radius: 1rem; background: var(--solid); }
 .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.5rem; margin: 0; }
@@ -118,7 +131,7 @@ footer { padding-block: 2rem; color: var(--muted); }
   @supports (animation-timeline: view()) {
     .card { animation: rise linear both; }
     /* Its own rule: in one rule the build merges view() into `animation`, which browsers reject. */
-    main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 14rem); }
+    main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 8rem); }
 
     /* The five steps share the timeline of their list, so they light up one after another also when side by side. */
     .steps { view-timeline: --steps; }
@@ -130,7 +143,6 @@ footer { padding-block: 2rem; color: var(--muted); }
   :root { color-scheme: light; --bg: #fff; --text: #000; --muted: #333; --accent-text: #000; --line: #999; }
   body::before, nav, #menu-button, .skip { display: none !important; }
   header { position: static; }
-  section { min-height: 0; }
   .glass, header .glass, .button.primary, .number, .notice { background: none; color: #000; }
 }
 @keyframes light {

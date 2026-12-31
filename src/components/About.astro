@@ -1,0 +1,46 @@
+---
+import { existsSync } from 'node:fs';
+import Photo from './Photo.astro';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+// Each CV appears by itself once its file is in public/cv/.
+const cvs = (['en', 'ro'] as const).map((language) => {
+  const file = `/cv/raul-andrei-duia-cv-${language}.pdf`;
+  return { language, file, ready: existsSync(`public${file}`) };
+});
+---
+
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">{t.about}</h2>
+  <div class="card glass about">
+    <Photo size={256} alt="Raul Andrei Duia" />
+    <div>
+      <p class="job">{t.title}</p>
+      <p>{t.aboutText}</p>
+      <dl>
+        <dt>{t.now}</dt>
+        <dd>{t.nowText}</dd>
+        <dt>{t.education}</dt>
+        <dd>{t.educationText}</dd>
+      </dl>
+      <p class="buttons">
+        {
+          cvs.map(({ language, file, ready }) =>
+            ready ? (
+              <a class="button" href={file} hreflang={language} download>
+                {t.cv[language]} (PDF)
+              </a>
+            ) : (
+              <span>
+                {t.cv[language]}: {t.comingSoon.toLowerCase()}
+              </span>
+            ),
+          )
+        }
+        <a class="button" href="https://www.linkedin.com/in/raul-andrei-duia-273159336/">LinkedIn</a>
+      </p>
+    </div>
+  </div>
+</section>
