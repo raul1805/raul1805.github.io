@@ -157,7 +157,7 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 
 .message-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 46rem; }
 .message-form > p { margin: 0; }
-.message-form + p { margin: 1.25rem 0 0; }
+.card .message-form ~ p { margin: 1.25rem 0 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.1rem; }
 .field { min-width: 0; }
 .field label { display: block; margin-bottom: 0.35rem; font-weight: 650; }
@@ -181,14 +181,15 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .posts { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
 .posts h2 { margin: 0; font-size: 1.4rem; }
 .post { overflow-wrap: anywhere; }
+.post .kind { margin-bottom: 1.25rem; }
 
 .link-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
 .link-groups h2 { margin-top: 0; }
 .link-groups ul { margin: 0; padding: 0; list-style: none; }
 .link-groups .button { display: block; margin-top: 0.75rem; font-weight: 400; }
 
-footer { margin-top: 3rem; padding-block: 2rem; border-top: 1px solid var(--line); }
-footer .link-groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+footer { margin-top: 3rem; padding-bottom: 2rem; }
+footer .link-groups { margin-bottom: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 footer .link-groups p { margin: 0 0 0.35rem; font-weight: 650; }
 footer li a { display: inline-block; padding-block: 0.3rem; }
 .tip, .tip:hover { border-style: dashed; background: none; cursor: not-allowed; }

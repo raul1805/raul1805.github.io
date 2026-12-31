@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-008  Status: In progress  Branch: task/T-008-devlog-links
-Step: 3 of 3 done. Browser tests, screenshots and report.
+Task: T-008  Status: Awaiting approval  Branch: task/T-008-devlog-links
+Step: 3 of 3 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: finish T-008
+Next step: the owner reads the first post and checks the links, then `/approve` or corrections for T-008.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -26,7 +26,7 @@ Next step: finish T-008
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
 | T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Done |
-| T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | In progress |
+| T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | Awaiting approval |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | To do |
@@ -49,6 +49,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-008: The owner gave no notes for the first post, so it was drafted only from texts already approved for the site. The owner approves it with the task. A new post is a folder in `src/content/devlog/` with `en.md` and `ro.md`; `draft: true` hides it.
 - 2026-12-31: T-007: The owner set 30 days in Web3Forms, asked for the data agreement annex by email and made the private sheet. The owner does not want to make review codes by hand, so `scripts/review-codes.mjs` makes 50 at once, in a private file.
 - 2026-12-31: T-006 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/9).
 - 2026-12-31: T-006: The owner wants the demo to open in a new tab; the rest of the task is fine.
