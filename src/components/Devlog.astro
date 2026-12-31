@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import PostDate from './PostDate.astro';
+import { posts } from '../data/devlog';
+import { pagePath, texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<Page lang={lang} path="/devlog/" title={t.devlog}>
+  <div class="wrap page">
+    <h1>{t.devlog}</h1>
+    <p class="lead">{t.devlogText}</p>
+    {posts.length === 0 && <div class="card glass"><p>{t.comingSoon}</p></div>}
+    <ul class="posts">
+      {
+        posts.map((post) => (
+          <li class="card glass">
+            <h2><a href={pagePath(lang, post.path)}>{post[lang].data.title}</a></h2>
+            <PostDate lang={lang} date={post.date} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>

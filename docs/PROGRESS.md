@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: T-008  Status: In progress  Branch: task/T-008-devlog-links
+Step: 1 of 3 done. Resume from step 2: first devlog post.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner's notes for the first devlog post, then "Start T-008".
+Next step: finish T-008
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -26,7 +26,7 @@ Next step: the owner's notes for the first devlog post, then "Start T-008".
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
 | T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | Done |
-| T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | In progress |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | To do |

@@ -1,4 +1,5 @@
 // Builds and serves the site with 0, 1, 2 and 5 made-up projects, on ports 4330 to 4335.
+// The one with 5 also has made-up devlog posts; the others have the real ones.
 // Run by Playwright. The cards go through the same reading and saving as the real ones, and are never published.
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -39,7 +40,7 @@ await Promise.all(
     await saveCards({ cards: used, pictures }, new URL(`${folder}/cards/`, root));
     // Its own process, because the site's settings are read once per process.
     const code = `import { build } from 'astro'; await build({ outDir: '${folder}/site', cacheDir: '${folder}/cache', logLevel: 'warn' })`;
-    const child = spawn(process.execPath, ['--input-type=module', '-e', code], { cwd: root, stdio: 'inherit', env: { ...process.env, CARDS: `${folder}/cards` } });
+    const child = spawn(process.execPath, ['--input-type=module', '-e', code], { cwd: root, stdio: 'inherit', env: { ...process.env, CARDS: `${folder}/cards`, ...(count === 5 && { DEVLOG: 'tests/devlog' }) } });
     const exit = await new Promise((resolve) => child.on('exit', resolve));
     if (exit !== 0) throw new Error(`the site with ${count} projects was not built`);
   }),

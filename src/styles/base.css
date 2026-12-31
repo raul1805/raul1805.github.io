@@ -178,6 +178,10 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .trap { position: absolute; left: -9999px; }
 .small { font-size: 0.95rem; }
 
+.posts { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
+.posts h2 { margin: 0; font-size: 1.4rem; }
+.post { overflow-wrap: anywhere; }
+
 footer { padding-block: 2rem; color: var(--muted); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
