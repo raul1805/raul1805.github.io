@@ -173,7 +173,7 @@
 - What the owner checks: How the button and the glitch look
 
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
