@@ -3,7 +3,7 @@
 ## Milestone M1: Foundation (T-001 to T-003)
 Tested 2026-12-31 on the laptop, commit 0147b2c.
 
-**Result:** every acceptance criterion of T-001 to T-003 is met. Extra tests found four problems: one medium, three low. Nothing is fixed yet; the owner chooses.
+**Result:** every acceptance criterion of T-001 to T-003 is met. Extra tests found four problems: one medium, three low. The owner accepted all four: P-1 to P-3 are FIX-001, P-4 is FIX-002.
 
 ### Problems found
 | ID | Severity | Problem | How to see it | Proposed fix |

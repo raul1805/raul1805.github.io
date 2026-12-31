@@ -81,6 +81,27 @@
 - Test method: Automated only; good, incomplete and harmful cards
 - What the owner checks: Nothing special; the report shows what was read
 
+## FIX-001: Short screens, enlarged text and printing [💻📱 Laptop + Phone]
+- Status: To do
+- Milestone: M1
+- Device: 💻📱 Laptop + Phone
+- Recommended model: Sonnet
+- Size: S
+- Depends on: T-003
+- Requirements: R-005, R-032, R-040, R-041
+- Files: `src/styles/base.css`, `tests/`
+- Description and purpose: Problems P-1 to P-3 from `docs/TEST_REPORT.md`.
+- Acceptance criteria:
+  - [ ] At 320 × 256 px every menu link can be reached with mouse, touch and keyboard
+  - [ ] No sideways scrolling at 320 and 375 px with text at 200%
+  - [ ] A printed page has dark text and shows every card
+- Ask the owner before starting: none
+- Internal steps:
+  1. The three fixes, each with a test that fails before it
+  2. All tests again in every browser
+- Test method: Website
+- What the owner checks: Nothing special
+
 ## T-004: Landing top, Services and How it works [💻📱 Laptop + Phone]
 - Status: In progress
 - Milestone: M2

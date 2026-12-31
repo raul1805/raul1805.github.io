@@ -8,13 +8,13 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: M1 test  Status: Awaiting approval  Branch: task/M1-test-report
+Task: none  Status: —  Branch: main
 Step: —
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner chooses which problems in docs/TEST_REPORT.md become fixes. The fixes come before T-004.
+Next step: FIX-001, accepted by the owner. Then T-004.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -37,6 +37,8 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 ## Fixes
 | ID | Problem | Severity | Status | Tested again at |
 |---|---|---|---|---|
+| FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | To do | |
+| FIX-002 | `live` and `main` not protected (P-4) | Low | To do | |
 
 ## Open questions
 1. Photo and CV files (T-005, T-011)
