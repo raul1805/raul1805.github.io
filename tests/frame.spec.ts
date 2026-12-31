@@ -36,6 +36,7 @@ for (const p of pages) {
 
   test(`${p.lang}: the switch keeps the page, the section and the query, and saves the choice`, async ({ page }) => {
     await page.goto(`${p.path}?a=1#services`);
+    await expect(page.locator('#services h2')).toBeInViewport(); // the page scrolls there smoothly
     await page.getByRole('link', { name: p.other }).click();
     await page.waitForURL(`**${p.otherPath}?a=1#services`);
     expect(address(page)).toBe(`${p.otherPath}?a=1#services`);
