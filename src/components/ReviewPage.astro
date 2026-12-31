@@ -29,3 +29,23 @@ const t = texts[lang];
     </div>
   </div>
 </Page>
+
+<script>
+  // A personal link is /review/#code=XXXX-XXXX-XXXX. The part after # never reaches the server, and it leaves the
+  // address at once, so it isn't kept in a bookmark, a screenshot or a shared link.
+  const field = document.querySelector<HTMLInputElement>('#review-code')!;
+  const takeCode = () => {
+    const code = new URLSearchParams(location.hash.slice(1)).get('code');
+    if (code === null) return;
+    field.value = code.trim().slice(0, field.maxLength);
+    history.replaceState(null, '', location.pathname + location.search);
+  };
+  takeCode();
+  addEventListener('hashchange', takeCode);
+
+  // Changing the language opens another page, so the code goes along the same way. Runs after the switch's own listener.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('#switch');
+    if (link && field.value) link.hash = new URLSearchParams({ code: field.value }).toString();
+  });
+</script>

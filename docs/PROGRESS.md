@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-007  Status: In progress  Branch: task/T-007-contact-reviews
-Step: 2 of 3 done. Resume from step 3: personal review link, docs/REVIEWS.md, then the owner stop for Web3Forms.
+Step: 3 of 3 done. Waiting for the owner's Web3Forms settings and the Google Sheet; then final report and approval.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008

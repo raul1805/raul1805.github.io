@@ -196,3 +196,22 @@ test('the review page fits every screen, without accessibility errors', async ({
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
+
+test('a personal link fills in the code, clears it from the address and survives a language change', async ({ page }) => {
+  for (const { page: path, code } of reviews) {
+    await page.goto('about:blank');
+    await page.goto(`${path}?a=1#code=TEST-TEST-TEST`);
+    await expect(page.getByLabel(code)).toHaveValue('TEST-TEST-TEST');
+    expect(page.url()).toMatch(/\/review\/\?a=1$/);
+  }
+  await page.locator('#switch').click();
+  await expect(page).toHaveURL((url) => url.pathname === '/review/' && url.hash === '');
+  await expect(page.getByLabel(reviews[0]!.code)).toHaveValue('TEST-TEST-TEST');
+  // Another link opened in the same tab, then one that tries to put markup in the page.
+  await page.evaluate(() => (location.hash = 'code=NEXT-NEXT-NEXT'));
+  await expect(page.getByLabel(reviews[0]!.code)).toHaveValue('NEXT-NEXT-NEXT');
+  await page.evaluate(() => (location.hash = `code=${encodeURIComponent('"><img src=x onerror=alert(1)>')}`));
+  await expect(page.getByLabel(reviews[0]!.code)).toHaveValue('"><img src=x onerror');
+  await expect(page.locator('#review-form img')).toHaveCount(0);
+  expect(sent).toEqual([]);
+});
