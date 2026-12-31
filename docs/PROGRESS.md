@@ -4,17 +4,17 @@ Last updated: 2026-12-31 (laptop)
 Project: Portfolio. The portfolio website of Raul Andrei Duia
 Type: Portfolio
 State: Building
-Current milestone: M1
+Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: FIX-001  Status: Awaiting approval  Branch: task/FIX-001-short-screens-print
-Step: 2 of 2 done.
-PR: https://github.com/raul1805/raul1805.github.io/pull/5
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: `/approve` or corrections for FIX-001, then T-004.
+Next step: T-004, after the owner says "start T-004" and approves the service texts in both languages.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -37,7 +37,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 ## Fixes
 | ID | Problem | Severity | Status | Tested again at |
 |---|---|---|---|---|
-| FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Awaiting approval | |
+| FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
 | FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
 
 ## Open questions
@@ -48,6 +48,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: FIX-001 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/5). Milestone M1 is complete.
 - 2026-12-31: FIX-002: the GitHub rule "Protect live and main" blocks deletion and forced pushes on both branches.
 - 2026-12-31: Milestone M1 tested: all criteria met, four problems found (one medium, three low). See `docs/TEST_REPORT.md`.
 - 2026-12-31: T-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/3). All tasks of M1 are done.

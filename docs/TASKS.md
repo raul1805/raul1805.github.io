@@ -82,7 +82,7 @@
 - What the owner checks: Nothing special; the report shows what was read
 
 ## FIX-001: Short screens, enlarged text and printing [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
