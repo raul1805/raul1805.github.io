@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: T-005  Status: In progress  Branch: task/T-005-about-skills-cv
+Step: 1 of 3 done. Resume from step 2: skills and certificates (`src/data/skills.ts`).
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-005, after the owner says "start T-005" and tells which technologies were used in projects and which are being learned.
+Next step: finish T-005
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -23,7 +23,7 @@ Next step: T-005, after the owner says "start T-005" and tells which technologie
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Done |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
-| T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | In progress |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
 | T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |

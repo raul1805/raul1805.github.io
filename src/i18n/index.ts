@@ -8,6 +8,13 @@ const en = {
   seeProjects: 'See projects',
   contactMe: 'Contact me',
   about: 'About me',
+  aboutText:
+    "Games are my biggest passion and the direction I'm heading in: game design, programming and testing. I learn by building. I make games, apps and websites with the help of Claude Code, and I show here what I finish.",
+  now: 'Now',
+  nowText: 'R&D technician',
+  education: 'Education',
+  educationText:
+    "Postgraduate programme in Applied Computer Science and Programming, Technical University of Cluj-Napoca (2026); bachelor's degree in Journalism, Valahia University of Târgoviște.",
   services: 'Services',
   notice: "I don't take paid orders yet. You can write to me with a question or an idea.",
   how: 'How it works',
@@ -29,6 +36,13 @@ const ro: Record<keyof typeof en, string> = {
   seeProjects: 'Vezi proiectele',
   contactMe: 'Scrie-mi',
   about: 'Despre mine',
+  aboutText:
+    'Jocurile sunt pasiunea mea cea mai mare și direcția în care merg: game design, programare și testare. Învăț construind. Fac jocuri, aplicații și site-uri cu ajutorul Claude Code și arăt aici ce termin.',
+  now: 'Acum',
+  nowText: 'Tehnician R&D',
+  education: 'Studii',
+  educationText:
+    'Informatică Aplicată și Programare, program postuniversitar, Universitatea Tehnică din Cluj-Napoca (2026); licență în Jurnalism, Universitatea Valahia din Târgoviște.',
   services: 'Servicii',
   notice: 'Încă nu preiau comenzi plătite. Îmi poți scrie cu o întrebare sau o idee.',
   how: 'Cum lucrăm',

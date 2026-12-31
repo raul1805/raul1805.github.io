@@ -1,0 +1,24 @@
+---
+import Photo from './Photo.astro';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">{t.about}</h2>
+  <div class="card glass about">
+    <Photo size={256} alt="Raul Andrei Duia" />
+    <div>
+      <p class="job">{t.title}</p>
+      <p>{t.aboutText}</p>
+      <dl>
+        <dt>{t.now}</dt>
+        <dd>{t.nowText}</dd>
+        <dt>{t.education}</dt>
+        <dd>{t.educationText}</dd>
+      </dl>
+    </div>
+  </div>
+</section>

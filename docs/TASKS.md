@@ -271,7 +271,7 @@
 - What the owner checks: The game on your phone
 
 ## T-011: Final content, speed and full browser test [💻 Laptop only]
-- Status: To do
+- Status: In progress
 - Milestone: M3
 - Device: 💻 Laptop only
 - Recommended model: Opus
