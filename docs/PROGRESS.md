@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: T-007  Status: In progress  Branch: task/T-007-contact-reviews
+Step: 1 of 3 done. Resume from step 2: reviews section and review form.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-007, after the owner says "start T-007". It stops for the Web3Forms settings only the owner can make.
+Next step: finish T-007
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -25,7 +25,7 @@ Next step: T-007, after the owner says "start T-007". It stops for the Web3Forms
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | Done |
-| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
+| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | In progress |
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |

@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  max: number;
+  type?: 'text' | 'email' | 'textarea';
+  autocomplete?: 'name' | 'email' | 'off';
+  /** Different on every form of a page. */
+  form: string;
+}
+const { name, label, max, type = 'text', autocomplete = 'off', form } = Astro.props;
+const id = `${form}-${name}`;
+const shared = { id, name, required: true, maxlength: max, autocomplete, 'aria-describedby': `${id}-error` } as const;
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  {type === 'textarea' ? <textarea {...shared} rows="6" /> : <input {...shared} type={type} />}
+  <p class="error" id={`${id}-error`}></p>
+</div>
