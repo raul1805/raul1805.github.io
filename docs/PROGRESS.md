@@ -8,13 +8,13 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
+Task: M1 test  Status: Awaiting approval  Branch: task/M1-test-report
 Step: —
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the test of milestone M1, after the owner's yes. Then T-004.
+Next step: the owner chooses which problems in docs/TEST_REPORT.md become fixes. The fixes come before T-004.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -46,6 +46,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: Milestone M1 tested: all criteria met, four problems found (one medium, three low). See `docs/TEST_REPORT.md`.
 - 2026-12-31: T-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/3). All tasks of M1 are done.
 - 2026-12-31: T-003: The full card format, with client versions, is `tests/cards/sample.md`. A card is accepted only with a status that starts with Live or Finished, and with the same number of features in both languages.
 - 2026-12-31: T-003: `bifalist-demo` has no card yet, so the real build reads 0 projects. The prepared Bifalist card passes the checks locally.
