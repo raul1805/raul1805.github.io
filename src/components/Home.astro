@@ -11,7 +11,12 @@ const email = 'raulit.1805@gmail.com';
   <div class="wrap">
     <div class="hero">
       <h1><span class="glitch title" data-text="Raul Andrei Duia">Raul Andrei Duia</span></h1>
-      <p>{t.title}</p>
+      <p class="job">{t.title}</p>
+      <p>{t.intro}</p>
+      <p class="buttons">
+        <a class="button primary" href="#projects">{t.seeProjects}</a>
+        <a class="button" href="#contact">{t.contactMe}</a>
+      </p>
     </div>
     {
       (['about', 'services', 'projects'] as const).map((id) => (

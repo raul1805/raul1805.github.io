@@ -226,7 +226,7 @@
 - What the owner checks: The first post; that every link opens the right profile
 
 ## T-009: Privacy, statistics, security policy and search engines [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M3
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
