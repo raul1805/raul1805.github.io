@@ -8,20 +8,20 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-003  Status: Awaiting approval  Branch: task/T-003-project-cards
-Step: 3 of 3 done.
-PR: https://github.com/raul1805/raul1805.github.io/pull/3
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: `/approve` or corrections for T-003, then the test of milestone M1.
+Next step: the test of milestone M1, after the owner's yes. Then T-004.
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
-| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Awaiting approval |
+| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Done |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
@@ -46,6 +46,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/3). All tasks of M1 are done.
 - 2026-12-31: T-003: The full card format, with client versions, is `tests/cards/sample.md`. A card is accepted only with a status that starts with Live or Finished, and with the same number of features in both languages.
 - 2026-12-31: T-003: `bifalist-demo` has no card yet, so the real build reads 0 projects. The prepared Bifalist card passes the checks locally.
 - 2026-12-31: T-002 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/2).
