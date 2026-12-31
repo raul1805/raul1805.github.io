@@ -39,6 +39,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 |---|---|---|---|---|
 | FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
 | FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
+| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Done | |
 
 ## Open questions
 1. Photo and CV files (T-005, T-011)
@@ -48,6 +49,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: FIX-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/8).
 - 2026-12-31: T-005 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/7).
 - 2026-12-31: T-005: The owner approved the split of the technologies into used and learning (`src/data/skills.ts`).
 - 2026-12-31: T-004 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/6).

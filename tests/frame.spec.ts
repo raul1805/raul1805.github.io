@@ -137,3 +137,25 @@ test('fonts load, and everything comes from the site itself', async ({ page, bas
   expect(loaded).toEqual(expect.arrayContaining(['Bricolage Grotesque Variable', 'Hanken Grotesk Variable']));
   expect(outside).toEqual([]);
 });
+
+test('FIX-003: the language button shows RO | EN, with the language of the page lighter', async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const [path, current, next] of [['/', 'EN', '/ro/'], ['/ro/', 'RO', '/']] as const) {
+      await page.goto(path);
+      if (width === 375) await page.locator('#menu-button').click();
+      const button = page.locator('#switch');
+      await expect(button).toHaveText(/^\s*RO\s*\|\s*EN\s*$/);
+      await expect(button.locator('.on')).toHaveText(current);
+      const [on, off] = await button.evaluate((el) =>
+        [el.querySelector('.on')!, el.querySelector('span:not(.on)')!].map((part) => getComputedStyle(part).color.match(/\d+/g)!.slice(0, 3).reduce((sum, v) => sum + Number(v), 0)),
+      );
+      expect(on! - off!).toBeGreaterThan(150);
+      const { width: wide, height: high } = (await button.boundingBox())!;
+      expect(high).toBeGreaterThanOrEqual(40);
+      expect(wide, 'a small button, also in the phone menu').toBeLessThan(130);
+      await button.click({ position: { x: 20, y: high / 2 } }); // the whole button switches, also on RO
+      await expect(page).toHaveURL((url) => url.pathname === next);
+    }
+  }
+});

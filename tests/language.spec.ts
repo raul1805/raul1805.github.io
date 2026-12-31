@@ -20,7 +20,7 @@ test.describe('Romanian browser', () => {
   test('a saved English choice wins', async ({ page }) => {
     await page.goto('/ro/');
     await page.getByRole('link', { name: 'English' }).click();
-    await page.waitForURL(/4321\/(#.*)?$/);
+    await page.waitForURL(/:\d+\/(#.*)?$/);
     await page.goto('about:blank');
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -31,7 +31,7 @@ test.describe('Romanian browser', () => {
     await page.goto('/');
     await page.waitForURL('**/ro/');
     await page.getByRole('link', { name: 'English' }).click();
-    await page.waitForURL(/4321\/(#.*)?$/);
+    await page.waitForURL(/:\d+\/(#.*)?$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 

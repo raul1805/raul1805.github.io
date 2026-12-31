@@ -91,11 +91,11 @@ const running = (page: Page) =>
 
 test('glitch is only on the logo and the name, stops within 5 seconds and returns on hover', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('.glitch').allTextContents()).toEqual(['RD', 'Raul Andrei Duia', 'Raul Andrei Duia']);
+  expect(await page.locator('.glitch').allTextContents()).toEqual(['RD', 'Raul Andrei Duia']);
   const ends = await page.evaluate(() =>
     document.getAnimations().filter((a) => (a as CSSAnimation).animationName.startsWith('glitch')).map((a) => Number(a.effect!.getComputedTiming().endTime)),
   );
-  expect(ends).toHaveLength(6);
+  expect(ends).toHaveLength(4);
   expect(Math.max(...ends)).toBeLessThan(5000);
   await page.evaluate(() => document.getAnimations().forEach((a) => (a as CSSAnimation).animationName.startsWith('glitch') && a.finish()));
   expect((await running(page)).filter((n) => n.startsWith('glitch'))).toEqual([]);
@@ -175,4 +175,28 @@ test('FIX-001: a printed page has dark text and every card', async ({ page }) =>
   expect(pale).toEqual([]);
   for (const glass of await page.locator('.glass').all()) await expect(glass).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   for (const card of await page.locator('.card').all()) await expect(card).toHaveCSS('opacity', '1');
+});
+
+test('FIX-003: the header shows only RD, and the glitch is grey with red and blue edges', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.name')).toHaveText('RD');
+  await expect(page.getByRole('link', { name: 'RD, Raul Andrei Duia' })).toBeVisible();
+  for (const text of ['.logo', 'h1 .glitch']) {
+    const { seen, colour, shadow } = await page.locator(text).evaluate((el) => {
+      const animations = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).target === el);
+      let seen = 0;
+      for (let time = 0; time < 2400; time += 24) {
+        for (const a of animations) {
+          a.pause();
+          a.currentTime = time;
+        }
+        if (getComputedStyle(el, '::before').opacity === '1') seen += 24;
+      }
+      const { color, textShadow } = getComputedStyle(el, '::before');
+      return { seen, colour: color, shadow: textShadow };
+    });
+    expect(seen, 'milliseconds of glitch in each round').toBeGreaterThan(600);
+    expect(colour).toBe('rgb(201, 204, 211)');
+    expect(shadow).toMatch(/rgb\(255, 31, 68\).*rgb\(31, 123, 255\)/);
+  }
 });

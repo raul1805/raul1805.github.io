@@ -60,11 +60,15 @@ main *, footer * { scroll-margin-top: 6rem; }
 
 header { position: sticky; top: 0.5rem; z-index: 1; margin-top: 0.5rem; }
 .bar { padding-inline: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 3.75rem; }
-.name { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.6rem; color: var(--text); font-weight: 650; text-decoration: none; }
-.logo { color: var(--accent); font: 800 1.4rem/1 var(--head); letter-spacing: -0.04em; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.name { padding: 0.6rem; margin-left: -0.6rem; text-decoration: none; }
+.logo { display: block; color: var(--accent); font: 800 1.6rem/1 var(--head); letter-spacing: -0.04em; }
+nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 nav a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.8rem; color: var(--muted); text-decoration: none; }
 nav a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.3em; }
+/* The language of the page is light, the other one dark. */
+#switch { width: fit-content; min-height: 2.6rem; padding: 0 1rem; border: 1px solid var(--accent); border-radius: 1.5rem; color: #b08a58; }
+#switch:hover { background: #eba43a26; text-decoration: none; }
+#switch .on { color: #ffe0ad; font-weight: 700; }
 #menu-button { display: none; padding: 0.45rem 1.1rem; }
 
 @media (max-width: 48rem) {
@@ -72,7 +76,7 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
   .js #menu-button { display: block; }
   .js #menu { display: none; width: 100%; }
   .js #menu-button[aria-expanded='true'] + #menu { display: block; }
-  .js nav ul { flex-direction: column; padding-bottom: 0.75rem; }
+  .js nav ul { flex-direction: column; align-items: stretch; padding-bottom: 0.75rem; }
 }
 
 .hero { padding-block: clamp(4rem, 14vh, 9rem) clamp(2rem, 6vh, 4rem); }
@@ -118,14 +122,15 @@ footer { padding-block: 2rem; color: var(--muted); }
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* Glitch: only on the RD logo and the site name. The real text stays still under two coloured copies.
+  /* Glitch: only on the RD logo and the site name. The real text stays still under two
+     grey copies with a red and a blue edge: the whole text, and a slice that jumps sideways.
      It stops within 5 seconds (WCAG 2.2.2) and comes back once on hover. */
   .glitch { position: relative; }
-  .glitch::before, .glitch::after { content: attr(data-text) / ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .glitch::before { color: var(--ember); animation: glitch-a 2.4s steps(1) 2; }
-  .glitch::after { color: var(--accent-text); animation: glitch-b 2.4s steps(1) 2; }
-  .name:hover .glitch::before, .glitch:hover::before { animation: glitch-a 2.4s steps(1) 2, glitch-b 2.4s steps(1) -2.1s; }
-  .name:hover .glitch::after, .glitch:hover::after { animation: glitch-b 2.4s steps(1) 2, glitch-a 2.4s steps(1) -2.1s; }
+  .glitch::before, .glitch::after { content: attr(data-text) / ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; color: #c9ccd3; --x: max(0.05em, 2px); text-shadow: calc(var(--x) * -1) 0 #ff1f44, var(--x) 0 #1f7bff; }
+  .glitch::before { animation: glitch-a 2.4s steps(1) 2; }
+  .glitch::after { animation: glitch-b 2.4s steps(1) 2; }
+  .name:hover .glitch::before, .glitch:hover::before { animation: glitch-a 2.4s steps(1) 2, glitch-b 2.4s steps(1) -0.36s; }
+  .name:hover .glitch::after, .glitch:hover::after { animation: glitch-b 2.4s steps(1) 2, glitch-a 2.4s steps(1) -0.36s; }
 
   /* Cards rise as they scroll in. No script: a browser without this feature simply shows them. */
   @supports (animation-timeline: view()) {
@@ -152,14 +157,16 @@ footer { padding-block: 2rem; color: var(--muted); }
 }
 @keyframes rise { from { opacity: 0; translate: 0 3rem; } }
 @keyframes glitch-a {
-  0%, 97%, 100% { opacity: 0; }
-  88% { opacity: 1; translate: -0.06em 0.02em; clip-path: inset(12% 0 62% 0); }
-  91% { opacity: 1; translate: 0.06em 0; clip-path: inset(58% 0 16% 0); }
-  94% { opacity: 1; translate: -0.05em -0.02em; clip-path: inset(36% 0 44% 0); }
+  0%, 45%, 100% { opacity: 0; }
+  15%, 27%, 39% { opacity: 1; translate: 0; }
+  21% { opacity: 1; translate: -0.03em 0.02em; }
+  33% { opacity: 1; translate: 0.03em -0.02em; }
 }
 @keyframes glitch-b {
-  0%, 97%, 100% { opacity: 0; }
-  88% { opacity: 1; translate: 0.06em -0.02em; clip-path: inset(60% 0 10% 0); }
-  91% { opacity: 1; translate: -0.06em 0; clip-path: inset(8% 0 70% 0); }
-  94% { opacity: 1; translate: 0.05em 0.02em; clip-path: inset(76% 0 4% 0); }
+  0%, 45%, 100% { opacity: 0; }
+  15% { opacity: 1; translate: -0.14em 0; clip-path: inset(18% -1em 58% -1em); }
+  21% { opacity: 1; translate: 0.12em 0; clip-path: inset(56% -1em 22% -1em); }
+  27% { opacity: 1; translate: -0.1em 0; clip-path: inset(38% -1em 40% -1em); }
+  33% { opacity: 1; translate: 0.14em 0; clip-path: inset(22% -1em 60% -1em); }
+  39% { opacity: 1; translate: -0.12em 0; clip-path: inset(64% -1em 12% -1em); }
 }
