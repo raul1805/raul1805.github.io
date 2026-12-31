@@ -103,7 +103,7 @@
 - What the owner checks: Nothing special
 
 ## T-004: Landing top, Services and How it works [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
