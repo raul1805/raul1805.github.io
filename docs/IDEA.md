@@ -17,7 +17,7 @@ There are no accounts and no roles.
 | Visitor | What they need |
 |---|---|
 | Possible client (first on the landing page) | Services, finished projects, how a project works, contact |
-| Recruiter | Short "About me", CV download, LinkedIn |
+| Recruiter | "About me" laid out like a CV, LinkedIn |
 | Follower | Devlog and the links page |
 | Past collaborator | A form for leaving a review, with a personal code |
 
@@ -31,7 +31,7 @@ The site is for a general audience and isn't aimed at children.
 
 ## Features
 - **Languages:** Romanian and English, with a switch. A Romanian browser gets Romanian, others get English.
-- **Menu:** the owner's photo in a small circle next to "Despre mine" / "About me". It opens the About section: a larger photo beside the text; on phones the photo is above the text.
+- **Menu:** the owner's photo in a small circle next to "Despre mine" / "About me". It opens the About section, which fills the page and is laid out like a professional CV: a larger photo beside the text; on phones the photo is above the text.
 - **Title:** "Indie Game & App Developer | Game QA Tester" / "Dezvoltator indie de jocuri și aplicații | Tester de jocuri".
 - **Services:** described without prices, with "I don't take paid orders yet" / "Încă nu preiau comenzi plătite". PC work is in Târgoviște and nearby, or remote. Custom 3D printing is "coming soon". No other future services.
 - **How it works:** contact, quote, build, delivery, support, lighting up on scroll.
@@ -45,7 +45,7 @@ The site is for a general audience and isn't aimed at children.
 - **Tip button:** "coming soon".
 - **Links page:** replaces Linktree. No partner or discount codes. Gaming channels appear only here and in the footer.
 - **Stores:** Google Play and Steam pages when they exist; App Store as "coming soon".
-- **Easter egg:** a glitchy 404 page with a tiny game.
+- **Easter egg:** a glitchy 404 page with a tiny game, "catch the bug", with sound and a best score.
 - Anything without real content shows "coming soon". Projects, reviews, numbers and certificates are never invented.
 
 ## About text (approved, version B)
@@ -90,6 +90,6 @@ A digital business card (a page on this site) and a dashboard.
 raulit.1805@gmail.com and the contact form.
 
 ## Open questions
-1. Photo and CV (Romanian and English): the owner adds them when ready. Until then the site shows the RD monogram and "coming soon".
+1. The details for the About section: experience, education, languages, skills and certificates (asked in T-013).
 2. Which technologies are "used in projects" and which are "learning" (asked in T-005).
-3. The 404 game (asked in T-010).
+3. The 404 game: answered on 2026-12-31 (R-025).

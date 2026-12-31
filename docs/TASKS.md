@@ -283,14 +283,41 @@
 - Description and purpose: The Easter egg.
 - Acceptance criteria:
   - [ ] A wrong address under `/ro/` shows Romanian, others English, with a link home
-  - [ ] The game works by touch and keyboard, can be left at any time and loads only on this page
+  - [ ] The title is a joke about a bug, followed by a simple explanation
+  - [ ] "Catch the bug" works by touch and keyboard, can be left at any time and loads only on this page
+  - [ ] The bug appears after about 3 seconds and waits; the round of 20 to 30 seconds starts at the first touch or key
+  - [ ] A soft beep for each caught bug, a "level up" sound with the score, and a button that turns the sound off
+  - [ ] The best score is kept only in the browser; blocked storage breaks nothing
   - [ ] With reduced motion there is no glitch and the game stays playable or offers a calm version
-- Ask the owner before starting: Which game do you want: catch the bug, a small jump game, or a memory game?
+- Ask the owner before starting: none (answered on 2026-12-31)
 - Internal steps:
   1. Page in both languages with glitch
   2. The game
 - Test method: Website; phone and desktop, touch, keyboard, reduced motion
 - What the owner checks: The game on your phone
+
+## T-013: About me as a professional CV [💻 Laptop only]
+- Status: To do
+- Milestone: M3
+- Device: 💻 Laptop only
+- Recommended model: Opus
+- Size: M
+- Depends on: T-005
+- Requirements: R-006, R-007, R-057
+- Files: `src/components/About.astro`, `src/components/Skills.astro`, `src/data/`, `src/i18n/`, `src/assets/photo.jpg`
+- Description and purpose: The owner wants the existing About section to fill the page and show more, laid out like a professional CV, instead of a small block or a separate page. Needs the laptop for the photo, which is only there.
+- Acceptance criteria:
+  - [ ] "About me" in the menu opens a section that fills the page, laid out like a professional CV, in both languages
+  - [ ] It shows only details given by the owner; no address, phone number or current company name
+  - [ ] The approved photo is on the site, in the section and in the menu, without hidden data
+  - [ ] The "CV: coming soon" texts are gone; LinkedIn stays
+  - [ ] It reads well from 320 px and with enlarged text
+- Ask the owner before starting: Experience with years, education with years, spoken languages and levels, skills, certificates. Should Skills and Certificates move into this section?
+- Internal steps:
+  1. The photo, and the details in both languages
+  2. The CV layout, with its tests
+- Test method: Website; all sizes, both languages
+- What the owner checks: Every detail and the look
 
 ## T-011: Final content, speed and full browser test [💻 Laptop only]
 - Status: To do
@@ -298,19 +325,19 @@
 - Device: 💻 Laptop only
 - Recommended model: Opus
 - Size: M
-- Depends on: T-009, T-010
+- Depends on: T-009, T-010, T-013
 - Requirements: R-006, R-007, R-027, R-040, R-041, R-042, R-043, R-045, R-056, R-057
-- Files: photo and CV files, fixes where needed, `docs/TEST_REPORT.md`
-- Description and purpose: Adds the owner's real files, which are on the laptop, and tests the whole site.
+- Files: fixes where needed, `docs/TEST_REPORT.md`
+- Description and purpose: Checks the final content and tests the whole site.
 - Acceptance criteria:
-  - [ ] Photo and CVs are added if ready: no hidden data, no address, phone or current company name; otherwise "coming soon" stays
+  - [ ] The final texts and photo have no hidden data, address, phone or current company name
   - [ ] Chromium, Firefox and WebKit pass at 320, 375, 768 and 1280 px in both languages
   - [ ] Lighthouse on a phone gives at least 90 for performance, and the first load is at most 1 MB
   - [ ] Full keyboard check and a screen reader check of the main pages
   - [ ] No private notes, local paths or codes in the repository; `/card/` and `/dashboard/` are unused
-- Ask the owner before starting: Are the photo and the CVs in the project folder?
+- Ask the owner before starting: none
 - Internal steps:
-  1. Photo and CV
+  1. Check of the final content
   2. Full browser and accessibility test, with fixes
   3. Speed, and check of the public repository
 - Test method: Website; everything, headed on the laptop, with screenshots
@@ -332,6 +359,7 @@
   - [ ] The new site is online; `#contact`, the Bifalist demo button and the QR address open the form
   - [ ] One real contact message and one real review message reach the owner
   - [ ] The site builds on merge, on demand and daily; a failed build leaves the site online
+  - [ ] The owner tested the published site on a phone, and problems became fix tasks
   - [ ] Going back to the `live` branch was explained and its setting checked
 - Ask the owner before starting: Do you approve the release now? Can you scan the QR code from the video after it?
 - Internal steps:
@@ -355,15 +383,16 @@
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | T-002 | M | 3 |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | T-004, T-005, T-006, T-007, T-008 | M | 3 |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | T-002 | S | 2 |
-| T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | T-009, T-010 | M | 3 |
+| T-013 | About me as a professional CV | 💻 Laptop only | Opus | T-005 | M | 2 |
+| T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | T-009, T-010, T-013 | M | 3 |
 | T-012 | Release | 💻 Laptop only | Opus | T-011, OTP-2 | M | 3 |
 
 ## Owner test points
 
 | Point | After | Where | What | Why then |
 |---|---|---|---|---|
-| OTP-1 | T-008 | Local address on the laptop; also on the phone, on the same Wi-Fi | Look, texts, menu, projects, forms, links | All sections exist, and changes are still cheap |
-| OTP-2 | T-011 | Local address on the laptop and phone | The whole site, as a client and as a recruiter | Last check before the live page is replaced |
+| OTP-1 | T-008 | Local address on the laptop; the phone is tested on the published site (T-012) | Look, texts, menu, projects, forms, links | All sections exist, and changes are still cheap |
+| OTP-2 | T-011 | Local address on the laptop; the phone is tested on the published site (T-012) | The whole site, as a client and as a recruiter | Last check before the live page is replaced |
 
 ## Not tasks of this project
 - Corrections to the current live page and the GitHub profile: small changes, each approved separately.

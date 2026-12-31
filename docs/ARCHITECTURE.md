@@ -28,7 +28,7 @@ There is no server and no database.
 | `src/data/` | Links, skills, services, approved reviews | R-008, R-015, R-017, R-023, R-026 |
 | `src/pages/`, `src/pages/ro/` | Thin pages that call the same components | R-002, R-013, R-023, R-025, R-061 |
 | `scripts/fetch-cards.mjs` | Finds, checks and saves the cards | R-010, R-050, R-051 |
-| `public/` | Icon, sharing image, CV files | R-007, R-033, R-057 |
+| `public/` | Icon, sharing image | R-033 |
 | `tests/` | Card checks and browser tests | all |
 | `.github/workflows/check.yml` | Checks on every push and pull request | R-041, R-052, R-055 |
 | `.github/workflows/deploy.yml` | Build and publish, from the release on | R-052, R-055, R-071 |

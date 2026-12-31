@@ -22,7 +22,7 @@ You can withdraw your consent at any time by email.
 Cloudflare Web Analytics counts visits without cookies and without identifying you.
 
 ## Your language
-If you choose a language, it is saved only in your browser. You can delete it from your browser settings.
+If you choose a language, it is saved only in your browser. So is your best score in the small game on the "page not found" page. You can delete both from your browser settings.
 
 ## Who receives data
 - **Web3Forms** (Web3Creative, India; uses Amazon Web Services, Hetzner and Cloudflare): delivers the forms.

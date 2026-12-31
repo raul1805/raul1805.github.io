@@ -10,8 +10,8 @@ Each requirement can be tested. "Both languages" means English and Romanian.
 - **R-005** The header links to the main sections and has the language switch. A small round photo stands next to "About me" / "Despre mine" and opens the About section. On phones the menu opens and closes with touch and keyboard.
 
 ## Content
-- **R-006** About shows the approved text and title in both languages, with the photo beside the text, and above it on phones. Without a photo it shows the RD monogram. The current job appears only as "R&D technician" / „tehnician R&D”, without the company name.
-- **R-007** The CV can be downloaded in both languages, and LinkedIn is linked. Without a file, that CV shows "coming soon".
+- **R-006** The About section on the landing page is laid out like a professional CV and fills the page when it is opened from the menu: photo, approved title and text, experience, education, skills, certificates and languages, in both languages. On phones the photo is above the text. Without a photo it shows the RD monogram. The current job appears only as "R&D technician" / „tehnician R&D”, without the company name.
+- **R-007** There is no CV file to download for now; the About section replaces it. LinkedIn is linked.
 - **R-008** Services are listed without prices, with "I don't take paid orders yet" / "Încă nu preiau comenzi plătite" next to them. PC work says Târgoviște and nearby, or remote. Custom 3D printing is marked "coming soon".
 - **R-009** "How it works" shows contact, quote, build, delivery and support. Each step lights up on scroll. The notice from R-008 is visible in the same area.
 - **R-010** Projects appear automatically from the approved cards in the owner's public `*-demo` repositories, with no change to the site's code.
@@ -29,7 +29,7 @@ Each requirement can be tested. "Both languages" means English and Romanian.
 - **R-022** The tip button shows "coming soon", links nowhere and is announced correctly by screen readers.
 - **R-023** The links page has all links from `IDEA.md`. Gaming channels appear only there and in the footer. There are no partner or discount codes.
 - **R-024** Google Play and Steam links appear only when the card has them. App Store shows "coming soon".
-- **R-025** Unknown addresses show a glitchy 404 page, in the language of the address, with a link home and a tiny game playable by touch and keyboard.
+- **R-025** Unknown addresses show a glitchy 404 page, in the language of the address, with a link home and a tiny game playable by touch and keyboard. The game is "catch the bug": after about 3 seconds a bug appears and waits, and a round of 20 to 30 seconds starts at the first touch or key. A soft beep plays for each caught bug and a "level up" sound with the score, with a button that turns the sound off. The best score is kept only in the visitor's browser.
 - **R-026** Missing content shows "coming soon". Projects, reviews, numbers and certificates are never invented.
 - **R-027** The addresses `/card/` and `/dashboard/` stay unused, for later.
 
@@ -55,7 +55,7 @@ Each requirement can be tested. "Both languages" means English and Romanian.
 - **R-054** Forms have a hidden trap field and length limits.
 - **R-055** Workflows have the fewest permissions needed, and outside actions are fixed to an exact version by commit.
 - **R-056** The public repository has no private notes, local paths, review codes, messages or keys.
-- **R-057** Photos have no hidden data (such as location) before they are committed. The CV has no address, phone number or current company name.
+- **R-057** Photos have no hidden data (such as location) before they are committed. The About section has no address, phone number or current company name.
 
 ## Privacy and legal
 - **R-060** A small notice says "No cookies. Only anonymous statistics." / "Fără cookies. Doar statistici anonime." and links to the privacy page.

@@ -22,7 +22,7 @@ Site-ul nu are conturi, reclame sau cookies.
 Cloudflare Web Analytics numără vizitele fără cookies și fără să te identifice.
 
 ## Limba aleasă
-Dacă alegi o limbă, ea se salvează doar în browserul tău. O poți șterge din setările browserului.
+Dacă alegi o limbă, ea se salvează doar în browserul tău. La fel și cel mai bun scor din jocul mic de pe pagina „negăsită”. Le poți șterge din setările browserului.
 
 ## Cine primește date
 - **Web3Forms** (Web3Creative, India; folosește Amazon Web Services, Hetzner și Cloudflare): livrează formularele.

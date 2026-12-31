@@ -29,6 +29,7 @@ Next step: the owner does OTP-1; the notes become fix tasks. Then the M2 milesto
 | T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | Done |
 | T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
 | T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-013 | About me as a professional CV | 💻 Laptop only | Opus | To do |
 | T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | To do |
 | T-012 | Release | 💻 Laptop only | Opus | To do |
 
@@ -42,13 +43,15 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 | FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Done | |
 
 ## Open questions
-1. Photo and CV files (T-005, T-011)
+1. The details for the About section (T-013)
 2. Skills: used in projects or learning (T-005)
 3. First devlog post: approved with T-008; should its date change at release (T-012)?
 4. Web3Forms data agreement annex: to be signed before T-012. Cloudflare account (owner stop in T-009)
-5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: Change approved by the owner: no CV file for now; the existing About section fills the page and is laid out like a CV (T-013, before T-011). The photo is approved and is added in T-013.
+- 2026-12-31: Change approved by the owner: the 404 game is "catch the bug", with sound and a best score (R-025, T-010).
+- 2026-12-31: The phone could not open the local test version. The owner tests on the phone when the site is online (T-012), so phone problems are found only after the release; going back to the `live` branch stays possible.
 - 2026-12-31: T-008: The owner gave no notes for the first post, so it was drafted only from texts already approved for the site. The owner approves it with the task. A new post is a folder in `src/content/devlog/` with `en.md` and `ro.md`; `draft: true` hides it.
 - 2026-12-31: T-007: The owner set 30 days in Web3Forms, asked for the data agreement annex by email and made the private sheet. The owner does not want to make review codes by hand, so `scripts/review-codes.mjs` makes 50 at once, in a private file.
 - 2026-12-31: T-006 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/9).
