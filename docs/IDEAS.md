@@ -1,0 +1,3 @@
+# Parked ideas
+
+None yet.

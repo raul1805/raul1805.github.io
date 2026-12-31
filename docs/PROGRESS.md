@@ -1,0 +1,59 @@
+# Progress
+
+Last updated: 2026-12-31 (laptop)
+Project: Portfolio. The portfolio website of Raul Andrei Duia
+Type: Portfolio
+State: Building
+Current milestone: M1
+Access granted: GitHub, this repository only (see docs/ACCESS.md)
+
+## Now
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
+Screenshots to take on the laptop: none
+Next owner test point: OTP-1, after T-008
+
+Next step: T-001, after the owner says "start T-001". It has no questions for the owner.
+
+## Task status
+| ID | Title | Device | Model | Status |
+|---|---|---|---|---|
+| T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | To do |
+| T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | To do |
+| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
+| T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
+| T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
+| T-008 | Devlog, links page, footer and tip button | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-009 | Privacy, statistics, security policy and search engines | 💻📱 Laptop + Phone | Opus | To do |
+| T-010 | Glitchy 404 page with a tiny game | 💻📱 Laptop + Phone | Sonnet | To do |
+| T-011 | Final content, speed and full browser test | 💻 Laptop only | Opus | To do |
+| T-012 | Release | 💻 Laptop only | Opus | To do |
+
+Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocked
+
+## Fixes
+| ID | Problem | Severity | Status | Tested again at |
+|---|---|---|---|---|
+
+## Open questions
+1. Photo and CV files (T-005, T-011)
+2. Skills: used in projects or learning (T-005)
+3. Notes for the first devlog post (T-008)
+4. Web3Forms settings (owner stop in T-007) and Cloudflare account (owner stop in T-009)
+5. The 404 game (T-010)
+
+## Decisions and notes
+- 2026-12-31: The owner approved the plan.
+- 2026-12-31: Project setup done. GitHub Pages serves the `live` branch (commit 7e92851, the same page as before). `/#contact` was checked on the real address at 375 and 1280 px.
+- 2026-12-31: No access to private repositories. Approved cards are copied to the public demo repositories.
+- 2026-12-31: The current page moves to a `live` branch, so work on `main` can't change it before release.
+- 2026-12-31: One dark theme; theme tests cover dark only.
+- 2026-12-31: Services without prices or paid orders; tip button "coming soon"; no partner codes.
+- 2026-12-31: Reviews use one-time codes checked by the owner in a private Google Sheet.
+- 2026-12-31: Settings only the owner can make are owner stops: work pauses, the owner gets the link and steps, then work continues.
+- 2026-12-31: The current job is shown without the company name.
+- 2026-12-31: Personal test notes are given in chat; only the resulting fixes are written here.
+- 2026-12-31: `CLAUDE.md` and the commands are copied here without local paths.
