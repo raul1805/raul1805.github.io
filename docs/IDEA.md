@@ -25,7 +25,7 @@ The site is for a general audience and isn't aimed at children.
 
 ## Look
 - Clean business style, dark theme only, amber/whiskey accents, modern liquid glass, animations on scroll.
-- A glitch effect only on the logo, the site name and a few small spots.
+- A glitch effect only on the logo, the site name and a few small spots, in the classic colours: grey with red and blue edges.
 - Logo: the existing "RD" monogram.
 - Works from 320 px, with a keyboard and a screen reader, and respects reduced motion.
 

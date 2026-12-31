@@ -14,7 +14,7 @@ PR: https://github.com/raul1805/raul1805.github.io/pull/8
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner checks the language button, then `/approve`. After that T-006, after "start T-006".
+Next step: the owner checks the language button and the glitch, then `/approve`. After that T-006, after "start T-006".
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -39,7 +39,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 |---|---|---|---|---|
 | FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
 | FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
-| FIX-003 | The owner wants a round "RO \| EN" language button | Low | Awaiting approval | |
+| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Awaiting approval | |
 
 ## Open questions
 1. Photo and CV files (T-005, T-011)

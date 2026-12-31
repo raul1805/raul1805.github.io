@@ -150,7 +150,7 @@
 - Test method: Website; all sizes, with and without photo and CV
 - What the owner checks: The text and the skills list
 
-## FIX-003: Round RO | EN language button [💻📱 Laptop + Phone]
+## FIX-003: Language button, header and glitch [💻📱 Laptop + Phone]
 - Status: Awaiting approval
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
@@ -159,16 +159,18 @@
 - Depends on: T-005
 - Requirements: R-005
 - Files: `src/components/Header.astro`, `src/styles/base.css`, `tests/frame.spec.ts`
-- Description and purpose: The owner did not like the plain "Română" / "English" link.
+- Description and purpose: The owner did not like the plain "Română" / "English" link, wants only RD in the header, because the name is on the page, and a more visible glitch in the classic colours.
 - Acceptance criteria:
   - [x] One rounded button shows "RO | EN" and changes the language when pressed
   - [x] The language of the page is lighter, the other one darker, and both stay readable
+  - [x] The header shows only RD
+  - [x] The glitch is grey with red and blue edges and lasts longer, but still stops within 5 seconds and never plays with reduced motion
 - Ask the owner before starting: none
 - Internal steps:
-  1. The button, with its test
+  1. The button, the header and the glitch, with their tests
   2. All tests again in every browser
 - Test method: Website
-- What the owner checks: How the button looks
+- What the owner checks: How the button and the glitch look
 
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
 - Status: To do
