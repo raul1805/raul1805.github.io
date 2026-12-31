@@ -129,6 +129,15 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .projects img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 0.75rem; }
 .kind { margin: 0.75rem 0 0.25rem; color: var(--accent-text); font-weight: 650; }
 
+.project h2 { margin-top: 2.5rem; }
+.project li { max-width: 65ch; margin-bottom: 0.4rem; }
+.lead { font-size: 1.2rem; }
+/* Pictures of the same height side by side, whatever their shape; they wrap when there is no room. */
+.shots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; }
+.shots figure { flex: var(--ratio) 1 calc(var(--ratio) * 14rem); max-width: min(100%, calc(var(--ratio) * 30rem)); min-width: 0; margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; }
+.shots figcaption { margin-top: 0.5rem; color: var(--muted); }
+
 footer { padding-block: 2rem; color: var(--muted); }
 
 @media screen and (prefers-reduced-motion: no-preference) {

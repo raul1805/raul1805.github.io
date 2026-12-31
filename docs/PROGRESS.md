@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-006  Status: In progress  Branch: task/T-006-projects
-Step: 1 of 4 done. Resume from step 2: project pages with screenshots.
+Step: 2 of 4 done. Resume from step 3: featured card and carousel on the landing page.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008

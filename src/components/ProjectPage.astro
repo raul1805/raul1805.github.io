@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import Shots from './Shots.astro';
+import type { Project } from '../data/projects';
+import { pagePath, texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project } = Astro.props;
+const { name, category, path, technologies, screenshots, links } = project;
+const { description, problem, features } = project[lang];
+const t = texts[lang];
+const demo = links.find(({ label }) => label === 'Demo')!.url; // every card has one, checked when it is read
+---
+
+<Page lang={lang} path={path} title={name}>
+  <article class="wrap page project">
+    <p><a href={pagePath(lang, '/projects/')}>{t.allProjects}</a></p>
+    <h1>{name}</h1>
+    <p class="kind">{t.category[category]}</p>
+    <p class="lead">{description}</p>
+    <p class="buttons">
+      <a class="button primary" href={demo}>{t.openDemo}</a>
+      <a class="button" href={`${pagePath(lang, '/')}#contact`}>{t.contactMe}</a>
+    </p>
+    <h2>{t.screenshots}</h2>
+    <Shots lang={lang} shots={screenshots} />
+    <h2>{t.problem}</h2>
+    <p>{problem}</p>
+    <h2>{t.features}</h2>
+    <ul>
+      {features.map((feature) => <li>{feature}</li>)}
+    </ul>
+    <h2>{t.technologies}</h2>
+    <p>{technologies.join(', ')}</p>
+  </article>
+</Page>
