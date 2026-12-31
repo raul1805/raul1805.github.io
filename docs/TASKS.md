@@ -250,7 +250,7 @@
 - What the owner checks: The privacy pages; you create the Cloudflare site entry
 
 ## T-010: Glitchy 404 page with a tiny game [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M3
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet

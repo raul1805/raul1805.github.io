@@ -21,4 +21,16 @@ for (const p of pages) {
     await page.getByRole('link', { name: p.contact, exact: true }).click();
     await expect(page.locator('#contact h2')).toBeInViewport();
   });
+
+  test(`${p.path}: services have no prices, show the notice, and invent no store links`, async ({ page }) => {
+    await page.goto(p.path);
+    const services = page.locator('#services');
+    await expect(services.locator('dt')).toHaveCount(7);
+    await expect(services).toContainText(p.notice);
+    await expect(services.locator('dd').nth(5)).toContainText('Târgoviște');
+    await expect(services.locator('dd').last()).toHaveText(new RegExp(`^${p.soon}$`, 'i'));
+    expect(await page.locator('main').innerText()).not.toMatch(/\d\s*(€|\$|lei|ron|eur|usd)|[€$]\s*\d/i);
+    await expect(page.locator('#projects')).toContainText(`App Store: ${p.soon}`);
+    await expect(page.locator('a[href*="play.google.com"], a[href*="steampowered.com"], a[href*="apps.apple.com"]')).toHaveCount(0);
+  });
 }

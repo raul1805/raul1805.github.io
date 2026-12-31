@@ -1,0 +1,15 @@
+---
+import { services } from '../data/services';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<section id="services" aria-labelledby="services-title">
+  <h2 id="services-title">{t.services}</h2>
+  <p class="notice">{t.notice}</p>
+  <dl class="card glass services">
+    {services.map(({ [lang]: [title, text] }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+  </dl>
+</section>

@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-004  Status: In progress  Branch: task/T-004-landing-services
-Step: 1 of 3 done. Resume from step 2: services in both languages (`src/data/services.ts`).
+Step: 2 of 3 done. Resume from step 3: How it works, five steps that light up on scroll.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008

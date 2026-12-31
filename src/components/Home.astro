@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Services from './Services.astro';
 import { texts, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -18,14 +19,18 @@ const email = 'raulit.1805@gmail.com';
         <a class="button" href="#contact">{t.contactMe}</a>
       </p>
     </div>
-    {
-      (['about', 'services', 'projects'] as const).map((id) => (
-        <section id={id} aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`}>{t[id]}</h2>
-          <div class="card glass"><p>{t.comingSoon}</p></div>
-        </section>
-      ))
-    }
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">{t.about}</h2>
+      <div class="card glass"><p>{t.comingSoon}</p></div>
+    </section>
+    <Services lang={lang} />
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">{t.projects}</h2>
+      <div class="card glass">
+        <p>{t.comingSoon}</p>
+        <p>App Store: {t.comingSoon.toLowerCase()}</p>
+      </div>
+    </section>
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">{t.contact}</h2>
       <div class="card glass">
