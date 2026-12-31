@@ -82,7 +82,7 @@
 - What the owner checks: Nothing special; the report shows what was read
 
 ## T-004: Landing top, Services and How it works [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet

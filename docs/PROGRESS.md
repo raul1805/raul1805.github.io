@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-001  Status: In progress  Branch: task/T-001-site-skeleton
-Step: 3 of 4 done. Resume from step 4: `.github/workflows/check.yml` with type check, build, Playwright and axe.
+Step: 4 of 4 done. Waiting for the GitHub check, then the final test and the pull request.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
