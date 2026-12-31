@@ -32,3 +32,19 @@ for (const p of pages) {
     }
   });
 }
+
+test('every skill is marked as used or learning, once, and nothing as mastered', async ({ page }) => {
+  for (const [path, used, learning, updating] of [
+    ['/', 'Used in projects', 'Learning', 'Being updated'],
+    ['/ro/', 'Folosite în proiecte', 'Învăț', 'În curs de actualizare'],
+  ] as const) {
+    await page.goto(path);
+    const skills = page.locator('#skills');
+    await expect(skills.getByRole('heading', { level: 3 })).toHaveText([used, learning]);
+    const names = (await skills.locator('dd').allTextContents()).flatMap((text) => text.split(', '));
+    expect(names).toHaveLength(38);
+    expect(new Set(names).size).toBe(38);
+    expect(await skills.innerText()).not.toMatch(/expert|advanced|master|avansat|\d\s*%/i);
+    await expect(page.locator('#certificates')).toContainText(updating);
+  }
+});

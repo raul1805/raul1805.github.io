@@ -295,7 +295,7 @@
 - What the owner checks: OTP-2, the whole site
 
 ## T-012: Release [💻 Laptop only]
-- Status: To do
+- Status: In progress
 - Milestone: M3
 - Device: 💻 Laptop only
 - Recommended model: Opus

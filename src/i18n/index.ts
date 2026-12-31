@@ -15,6 +15,11 @@ const en = {
   education: 'Education',
   educationText:
     "Postgraduate programme in Applied Computer Science and Programming, Technical University of Cluj-Napoca (2026); bachelor's degree in Journalism, Valahia University of Târgoviște.",
+  skills: 'Skills',
+  used: 'Used in projects',
+  learning: 'Learning',
+  certificates: 'Certificates',
+  beingUpdated: 'Being updated',
   services: 'Services',
   notice: "I don't take paid orders yet. You can write to me with a question or an idea.",
   how: 'How it works',
@@ -43,6 +48,11 @@ const ro: Record<keyof typeof en, string> = {
   education: 'Studii',
   educationText:
     'Informatică Aplicată și Programare, program postuniversitar, Universitatea Tehnică din Cluj-Napoca (2026); licență în Jurnalism, Universitatea Valahia din Târgoviște.',
+  skills: 'Abilități',
+  used: 'Folosite în proiecte',
+  learning: 'Învăț',
+  certificates: 'Certificate',
+  beingUpdated: 'În curs de actualizare',
   services: 'Servicii',
   notice: 'Încă nu preiau comenzi plătite. Îmi poți scrie cu o întrebare sau o idee.',
   how: 'Cum lucrăm',

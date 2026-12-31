@@ -1,0 +1,34 @@
+---
+import { skills } from '../data/skills';
+import { texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<section id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">{t.skills}</h2>
+  <div class="skills">
+    {
+      (['used', 'learning'] as const).map((level) => (
+        <div class="card glass">
+          <h3>{t[level]}</h3>
+          <dl>
+            {skills
+              .filter((group) => group[level].length)
+              .map((group) => (
+                <div>
+                  <dt>{group.area[lang]}</dt>
+                  <dd>{group[level].join(', ')}</dd>
+                </div>
+              ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<section id="certificates" aria-labelledby="certificates-title">
+  <h2 id="certificates-title">{t.certificates}</h2>
+  <p>{t.beingUpdated}</p>
+</section>
