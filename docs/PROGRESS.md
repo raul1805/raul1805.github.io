@@ -10,7 +10,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 ## Now
 Task: T-002  Status: Awaiting approval  Branch: task/T-002-visual-style
 Step: 3 of 3 done.
-PR: —
+PR: https://github.com/raul1805/raul1805.github.io/pull/2
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
