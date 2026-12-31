@@ -9,7 +9,7 @@
 "Project setup" is the last part of `/new-project`: this plan goes into the repository, the `live` branch is created and, after the owner's yes, GitHub Pages is switched to it (R-070).
 
 ## T-001: Site skeleton, languages and automatic checks [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
