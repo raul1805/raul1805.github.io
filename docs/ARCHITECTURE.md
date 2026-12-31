@@ -54,7 +54,7 @@ A small script at the top of `/` reads the saved choice (`portfolio.lang`) or th
 2. Read the known fields and lists as plain text, in both languages. A missing field, unknown category or link outside the allowed list stops the build.
 3. Allowed links: `raul1805.github.io`, `play.google.com`, `store.steampowered.com`.
 4. Check the type and size of the images from their contents, not their names, then save everything in a git-ignored folder for Astro.
-5. Tests use a made-up sample card stored in `tests/`, which is never published.
+5. Tests use made-up cards based on the sample stored in `tests/`, which are never published. `tests/sites.mjs` builds the site with 0, 1, 2 and 5 of them.
 
 The build reads public data with the workflow's own short-lived token, used only for the request limit.
 

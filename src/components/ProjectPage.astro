@@ -9,10 +9,11 @@ interface Props {
   project: Project;
 }
 const { lang, project } = Astro.props;
-const { name, category, path, technologies, screenshots, links } = project;
+const { name, category, type, path, technologies, screenshots, clientVersions, links } = project;
 const { description, problem, features } = project[lang];
 const t = texts[lang];
 const demo = links.find(({ label }) => label === 'Demo')!.url; // every card has one, checked when it is read
+const stores = links.filter(({ label }) => label === 'Google Play' || label === 'Steam');
 ---
 
 <Page lang={lang} path={path} title={name}>
@@ -23,10 +24,19 @@ const demo = links.find(({ label }) => label === 'Demo')!.url; // every card has
     <p class="lead">{description}</p>
     <p class="buttons">
       <a class="button primary" href={demo}>{t.openDemo}</a>
+      {stores.map(({ label, url }) => <a class="button" href={url}>{label}</a>)}
       <a class="button" href={`${pagePath(lang, '/')}#contact`}>{t.contactMe}</a>
     </p>
     <h2>{t.screenshots}</h2>
     <Shots lang={lang} shots={screenshots} />
+    {
+      type === 'sellable' && (
+        <>
+          <h2>{t.clientVersions}</h2>
+          {clientVersions.length > 0 ? <Shots lang={lang} shots={clientVersions} /> : <p class="your-logo">{t.yourLogo}</p>}
+        </>
+      )
+    }
     <h2>{t.problem}</h2>
     <p>{problem}</p>
     <h2>{t.features}</h2>

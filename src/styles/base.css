@@ -133,9 +133,11 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .slides { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
 .slide { display: grid; gap: 1.5rem 2.5rem; align-items: center; min-width: 0; }
 .slide > * { min-width: 0; }
+@media (max-width: 47.99rem) { .slide { align-content: start; } }
 .slide h3 { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
 .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 0.75rem; }
 @media (min-width: 48rem) { .slide { grid-template-columns: 1.2fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { #pause { display: none; } } /* nothing moves by itself */
 .controls { display: none; gap: 0.75rem; margin-top: 1.25rem; }
 @media screen {
   .js .carousel .controls { display: flex; }
@@ -150,6 +152,7 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 .shots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; }
 .shots figure { flex: var(--ratio) 1 calc(var(--ratio) * 14rem); max-width: min(100%, calc(var(--ratio) * 30rem)); min-width: 0; margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; }
+.your-logo { display: grid; place-items: center; max-width: 30rem; min-height: 10rem; padding: 1rem; border: 2px dashed var(--accent); border-radius: 1rem; font: 700 1.5rem/1.2 var(--head); text-align: center; }
 .shots figcaption { margin-top: 0.5rem; color: var(--muted); }
 
 footer { padding-block: 2rem; color: var(--muted); }

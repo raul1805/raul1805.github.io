@@ -157,6 +157,12 @@ for (const count of [2, 5] as const) {
         await page.waitForTimeout(300);
         expect(await current(page), why).toBe(0);
       };
+      // The page hears about the setting a moment later; the clock must not run before that.
+      const motion = async (reducedMotion: 'reduce' | 'no-preference') => {
+        await page.emulateMedia({ reducedMotion });
+        await expect.poll(() => page.evaluate((value) => matchMedia(`(prefers-reduced-motion: ${value})`).matches, reducedMotion)).toBe(true);
+        await page.waitForTimeout(100);
+      };
       await expect(button).toBeInViewport({ ratio: 1 });
       await button.click();
       await expect(button).toHaveText('Play');
@@ -171,9 +177,10 @@ for (const count of [2, 5] as const) {
       await expect(button).toBeFocused();
       await stays('focus');
       await button.blur();
-      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await motion('reduce');
       await stays('reduced motion');
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await expect(button).toBeHidden();
+      await motion('no-preference');
       await page.clock.runFor(6000);
       await at(page, 1);
     });
@@ -212,3 +219,36 @@ for (const count of [2, 5] as const) {
     });
   });
 }
+
+test.describe('client versions and stores', () => {
+  test.use(site(5));
+
+  test('client versions come only from the card; other Sellable projects show the placeholder', async ({ page }) => {
+    for (const [lang, title, logo, client] of [
+      ['', 'Client versions', 'Your logo goes here', 'Version for a made-up bakery'],
+      ['/ro', 'Versiuni pentru clienți', 'Logo-ul tău aici', 'Versiune pentru o brutărie inventată'],
+    ] as const) {
+      const main = page.locator('main');
+      await page.goto(`${lang}/projects/sample/`); // Sellable, with a client version
+      await expect(main.getByRole('heading', { name: title })).toBeVisible();
+      await expect(main.getByRole('img', { name: client })).toBeVisible();
+      await expect(main).not.toContainText(logo);
+      await page.goto(`${lang}/projects/sample-tool/`); // Sellable, without one
+      await expect(main).toContainText(logo);
+      await page.goto(`${lang}/projects/sample-app/`); // Personal
+      await expect(main).not.toContainText(title);
+      await expect(main).not.toContainText(logo);
+    }
+  });
+
+  test('store links appear only when the card has them', async ({ page }) => {
+    const stores = () => page.locator('main a').filter({ hasText: /Google Play|Steam|App Store/ }).allTextContents();
+    for (const [slug, expected] of [['sample', ['Google Play']], ['sample-game', ['Google Play', 'Steam']], ['sample-app', []]] as const) {
+      await page.goto(`/projects/${slug}/`);
+      expect(await stores()).toEqual(expected);
+    }
+    await page.goto('/');
+    expect(await stores()).toEqual([]);
+    await expect(page.locator('#projects')).toContainText('App Store: coming soon');
+  });
+});
