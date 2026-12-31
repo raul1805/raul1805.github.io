@@ -23,7 +23,7 @@ const stores = links.filter(({ label }) => label === 'Google Play' || label === 
     <p class="kind">{t.category[category]}</p>
     <p class="lead">{description}</p>
     <p class="buttons">
-      <a class="button primary" href={demo}>{t.openDemo}</a>
+      <a class="button primary" href={demo} target="_blank" rel="noopener" aria-label={`${t.openDemo} (${t.newTab})`}>{t.openDemo} ↗</a>
       {stores.map(({ label, url }) => <a class="button" href={url}>{label}</a>)}
       <a class="button" href={`${pagePath(lang, '/')}#contact`}>{t.contactMe}</a>
     </p>

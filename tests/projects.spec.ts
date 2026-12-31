@@ -88,6 +88,17 @@ test.describe('project pages', () => {
     }
   });
 
+  test('the demo opens in a new tab and the project stays open', async ({ page, context }) => {
+    await context.route('https://raul1805.github.io/**', (route) => route.fulfill({ contentType: 'text/html', body: 'demo' }));
+    for (const [path, name] of [['/projects/sample/', 'Open the demo (opens in a new tab)'], ['/ro/projects/sample/', 'Deschide demo-ul (se deschide într-un tab nou)']] as const) {
+      await page.goto(path);
+      const [demo] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', { name }).click()]);
+      await expect(demo).toHaveURL('https://raul1805.github.io/sample-demo/');
+      expect(new URL(page.url()).pathname).toBe(path);
+      await demo.close();
+    }
+  });
+
   test('open from the whole card in the list, and change language on the same project', async ({ page }) => {
     await page.goto('/projects/');
     await page.locator('.projects > li').nth(1).click({ position: { x: 20, y: 20 } });

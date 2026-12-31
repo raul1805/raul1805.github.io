@@ -49,6 +49,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-006: The owner wants the demo to open in a new tab; the rest of the task is fine.
 - 2026-12-31: T-006: Tests build the site with 0, 1, 2 and 5 made-up projects (`tests/sites.mjs`, ports 4330 to 4335). The site shows no real project until the Bifalist card is published in `bifalist-demo`, which needs the owner's yes.
 - 2026-12-31: FIX-003 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/8).
 - 2026-12-31: T-005 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/7).
