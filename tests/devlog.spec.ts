@@ -45,3 +45,18 @@ test('the devlog fits every screen, without accessibility errors', async ({ page
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
+
+test('the links inside the real posts work, in the language of the post', async ({ page, request }) => {
+  for (const path of ['/devlog/', '/ro/devlog/']) {
+    await page.goto(path);
+    const posts = await page.locator('.posts a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+    expect(posts.length).toBeGreaterThan(0);
+    for (const post of posts) {
+      await page.goto(post);
+      for (const href of await page.locator('article a[href^="/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')!))) {
+        expect(href.startsWith('/ro/'), href).toBe(path.startsWith('/ro/'));
+        expect((await request.get(href)).ok(), href).toBe(true);
+      }
+    }
+  }
+});
