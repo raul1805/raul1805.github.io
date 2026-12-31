@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-001  Status: In progress  Branch: task/T-001-site-skeleton
-Step: 1 of 4 done. Resume from step 2: both languages, page frame, menu and switch.
+Step: 2 of 4 done. Resume from step 3: language choice at `/` (`src/components/ChooseLanguage.astro` is still empty), with browser tests.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008

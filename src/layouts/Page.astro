@@ -1,0 +1,35 @@
+---
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import ChooseLanguage from '../components/ChooseLanguage.astro';
+import { texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** The English address of this page. */
+  path: string;
+  title?: string;
+}
+const { lang, path, title } = Astro.props;
+const t = texts[lang];
+const name = 'Raul Andrei Duia';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {lang === 'en' && path === '/' && <ChooseLanguage />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title ? `${title} · ${name}` : `${name} · ${t.title}`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} path={path} name={name} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap">© {new Date().getFullYear()} {name}. {t.rights}</footer>
+  </body>
+</html>
