@@ -58,7 +58,7 @@
 - What the owner checks: The look, on phone and laptop
 
 ## T-003: Project cards read automatically from public demo repositories [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus

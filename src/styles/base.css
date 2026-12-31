@@ -7,7 +7,8 @@
   --line: #4a2c1d;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 5rem; }
+/* Keeps content clear of the sticky header. Not scroll-padding: that makes the page jump when a header link gets focus. */
+main *, footer * { scroll-margin-top: 5rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

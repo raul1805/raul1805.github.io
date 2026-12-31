@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-001  Status: In progress  Branch: task/T-001-site-skeleton
-Step: 2 of 4 done. Resume from step 3: language choice at `/` (`src/components/ChooseLanguage.astro` is still empty), with browser tests.
+Step: 3 of 4 done. Resume from step 4: `.github/workflows/check.yml` with type check, build, Playwright and axe.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
