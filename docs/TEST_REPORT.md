@@ -3,7 +3,7 @@
 ## Milestone M2: Content (T-004 to T-008)
 Tested 2026-12-31 on the laptop, commit faf6d69. Extra checks used the finished build, with the Bifalist card present only on the laptop.
 
-**Result:** every acceptance criterion of T-004 to T-008 is met. One low problem was found. The owner still has to confirm the look, the texts and that the real message arrived, and to publish the Bifalist card.
+**Result:** every acceptance criterion of T-004 to T-008 is met. One low problem was found. The owner still has to confirm the look and the texts, and to publish the Bifalist card.
 
 ### Problems found
 | ID | Severity | Problem | How to see it | Proposed fix |
@@ -13,7 +13,7 @@ Tested 2026-12-31 on the laptop, commit faf6d69. Extra checks used the finished 
 ### OTP-1, run on screen
 The owner asked for the test to run automatically while they watched. It ran in a visible Edge window: 20 of 20 steps passed.
 - Both languages, menu, "RO | EN", project filters, Bifalist page and demo button, devlog, review page, tip button, and the main steps at phone size.
-- One real message was sent from the contact form. Web3Forms accepted it. **Its arrival by email is still to be confirmed by the owner.**
+- One real message was sent from the contact form. Web3Forms accepted it. The owner confirmed that it arrived by email.
 - All 9 profiles open. LinkedIn shows its sign-in page to visitors who aren't signed in, so its content was not checked. One YouTube channel lost its connection at first and opened on the second try.
 
 ### Automatic tests

@@ -17,7 +17,8 @@ This file is public. The owner gives personal notes in chat; only results and fi
   - [x] Every link on the links page opens the right profile
 - Known gaps: the photo and the CV layout (T-013); the "Privacy" page (T-009); the 404 page (T-010)
 - Result: run automatically on 2026-12-31 in a visible window, at the owner's request; every step passed (`docs/TEST_REPORT.md`, M2)
-- Still to be confirmed by the owner: the look, the texts, and that the test message arrived by email
+- The test message arrived by email (confirmed by the owner)
+- Still to be confirmed by the owner: the look and the texts
 - Fix tasks made from the owner's notes: none
 
 ## OTP-2: The whole site (after T-011)

@@ -14,7 +14,7 @@ PR: https://github.com/raul1805/raul1805.github.io/pull/12
 Screenshots to take on the laptop: none
 Next owner test point: OTP-2, after T-011
 
-Next step: the owner confirms that the test message arrived and approves the report. Then T-009.
+Next step: the owner confirms the look and the texts, and approves the report. Then T-009.
 
 ## Task status
 | ID | Title | Device | Model | Status |
