@@ -9,8 +9,10 @@ const email = 'raulit.1805@gmail.com';
 
 <Page lang={lang} path="/">
   <div class="wrap">
-    <h1>Raul Andrei Duia</h1>
-    <p>{t.title}</p>
+    <div class="hero">
+      <h1>Raul Andrei Duia</h1>
+      <p>{t.title}</p>
+    </div>
     {
       (['about', 'services', 'projects'] as const).map((id) => (
         <section id={id} aria-labelledby={`${id}-title`}>

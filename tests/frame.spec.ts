@@ -121,3 +121,17 @@ test('moving through the header with Tab does not scroll the page', async ({ pag
   await expect(page.getByRole('link', { name: 'Română' })).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(before);
 });
+
+test('fonts load, and everything comes from the site itself', async ({ page, baseURL }) => {
+  const outside: string[] = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url());
+  });
+  await page.goto('/ro/');
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/['"]/g, ''));
+  });
+  expect(loaded).toEqual(expect.arrayContaining(['Bricolage Grotesque Variable', 'Hanken Grotesk Variable']));
+  expect(outside).toEqual([]);
+});

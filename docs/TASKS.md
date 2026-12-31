@@ -105,7 +105,7 @@
 - What the owner checks: The texts in both languages
 
 ## T-005: About me, skills, certificates and CV [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet

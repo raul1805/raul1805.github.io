@@ -8,19 +8,19 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: T-002  Status: In progress  Branch: task/T-002-visual-style
+Step: 1 of 3 done. Resume from step 2: glass cards, buttons and header with a solid fallback.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-002, after the owner says "start T-002" and answers its question (font and colour samples).
+Next step: finish T-002
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
-| T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | To do |
+| T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | In progress |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
