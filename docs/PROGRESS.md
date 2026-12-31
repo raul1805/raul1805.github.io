@@ -8,20 +8,20 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: T-003  Status: In progress  Branch: task/T-003-project-cards
+Step: 1 of 3 done. Resume from step 2: tests with incomplete and harmful cards.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: T-003, after the owner says "start T-003". It has no questions for the owner.
+Next step: finish T-003
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
-| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
+| T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | In progress |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
