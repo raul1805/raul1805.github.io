@@ -1,5 +1,82 @@
 # TEST REPORT
 
+## Milestone M2: Content (T-004 to T-008)
+Tested 2026-12-31 on the laptop, commit faf6d69. Extra checks used the finished build, with the Bifalist card present only on the laptop.
+
+**Result:** every acceptance criterion of T-004 to T-008 is met. One low problem was found. The owner still has to confirm the look, the texts and that the real message arrived, and to publish the Bifalist card.
+
+### Problems found
+| ID | Severity | Problem | How to see it | Proposed fix |
+|---|---|---|---|---|
+| P-5 | Low | The English landing page is 3 px wider than the screen, because of the text "CV in Romanian: coming soon" | 768 px wide with text enlarged to 200% | None separate: T-013 removes this text. Tested again there |
+
+### OTP-1, run on screen
+The owner asked for the test to run automatically while they watched. It ran in a visible Edge window: 20 of 20 steps passed.
+- Both languages, menu, "RO | EN", project filters, Bifalist page and demo button, devlog, review page, tip button, and the main steps at phone size.
+- One real message was sent from the contact form. Web3Forms accepted it. **Its arrival by email is still to be confirmed by the owner.**
+- All 9 profiles open. LinkedIn shows its sign-in page to visitors who aren't signed in, so its content was not checked. One YouTube channel lost its connection at first and opened on the second try.
+
+### Automatic tests
+| Test | Result |
+|---|---|
+| Without a browser (cards, photos, devlog) | 67 of 67 |
+| Chromium | 100 of 100 |
+| Edge | 100 of 100 |
+| Firefox | 98 pass, 1 skipped (needs Chromium), 1 could not reach the local test server; that file then passed 5 times in a row |
+| WebKit | 96 pass, 1 skipped, 3 fail: the known Tab tests, see M1 |
+| Type check | 0 errors, 0 warnings |
+
+### Fixes tested again
+| Fix | Now |
+|---|---|
+| FIX-001 short screens, enlarged text, printing | Works. Enlarged text: see P-5 |
+| FIX-002 protected branches | `main` and `live` refuse deletion and forced pushes |
+| FIX-003 language button, header, glitch | Works |
+
+### Requirements
+| Requirement | Result |
+|---|---|
+| R-004 `#contact` | Opens the form in both languages at all sizes. The live page still opens its own form |
+| R-006, R-007, R-015, R-016 about, skills, certificates | Met as built in T-005. The new CV layout comes in T-013 |
+| R-008, R-009 services and steps | Met |
+| R-010 to R-014 projects | Met with made-up cards and, on the laptop, with the Bifalist card |
+| R-017 to R-019, R-065 reviews | Met |
+| R-020 devlog | Met |
+| R-021, R-054, R-063 forms | Met; the linked privacy page comes in T-009 |
+| R-022, R-023 tip button, links | Met |
+| R-040 no sideways scrolling | Met on 14 pages, 320 to 2560 px; enlarged text: see P-5 |
+| R-041 keyboard and accessibility | axe finds no errors on any page; the contact form was sent with the keyboard only. Screen reader: T-011 |
+| R-064 nothing from outside | Met: nothing loads from other sites. Only sending a form contacts Web3Forms |
+
+### Attempts to abuse
+| Attempt | Result |
+|---|---|
+| Markup and scripts written in the contact form | Sent as plain text, nothing runs |
+| A review link with a script in place of the code | Stays plain text in the field |
+| A bot that ticks the trap field | Nothing is sent |
+| A made-up review code | Same answer as for any other code |
+| Browser storage blocked | The site, the code link and the language button work |
+| Keys and review codes in the public history | None found |
+
+### Privacy and legal
+- The site sets no cookies. Personal data leaves the browser only when a form is sent.
+- The "Privacy" link next to the forms leads to a missing page until T-009.
+- The Web3Forms data agreement annex must be signed before the release.
+
+### Packages
+`npm audit` still reports 5 problems (2 high) in packages used only at build time. Check again at T-011.
+
+### Free limits
+| Service | Use now | Limit |
+|---|---|---|
+| Web3Forms | 1 test message sent from the new site; the total is visible only in the owner's account | 250 messages a month |
+| GitHub Pages, Actions, card requests | Practically unchanged since M1 | See M1 |
+
+### Not tested
+- A real card read from GitHub: `bifalist-demo` has none, so the published site would show no project yet.
+- A real phone: the owner tests after the release (T-012). A real Safari and a screen reader: T-011.
+- A real review message: T-012.
+
 ## Milestone M1: Foundation (T-001 to T-003)
 Tested 2026-12-31 on the laptop, commit 0147b2c.
 

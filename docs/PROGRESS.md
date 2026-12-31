@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: none  Status: —  Branch: main
-Step: —
+Task: M2 milestone test  Status: Awaiting approval  Branch: task/M2-test-report
+Step: test done, report written
 PR: —
 Screenshots to take on the laptop: none
-Next owner test point: OTP-1, now (docs/OWNER_TESTS.md)
+Next owner test point: OTP-2, after T-011
 
-Next step: the owner does OTP-1; the notes become fix tasks. Then the M2 milestone test, then T-009.
+Next step: the owner confirms that the test message arrived and approves the report. Then T-009.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -38,9 +38,9 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 ## Fixes
 | ID | Problem | Severity | Status | Tested again at |
 |---|---|---|---|---|
-| FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | |
-| FIX-002 | `live` and `main` not protected (P-4) | Low | Done | |
-| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Done | |
+| FIX-001 | Menu on very short screens (P-1), enlarged text (P-2), printing (P-3) | Medium | Done | M2 |
+| FIX-002 | `live` and `main` not protected (P-4) | Low | Done | M2 |
+| FIX-003 | Round "RO \| EN" button, only RD in the header, stronger glitch | Low | Done | M2 |
 
 ## Open questions
 1. The details for the About section (T-013)

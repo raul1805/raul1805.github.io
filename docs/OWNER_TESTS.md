@@ -10,12 +10,14 @@ This file is public. The owner gives personal notes in chat; only results and fi
 - Checklist:
   - [ ] The look: colours, glitch and animations
   - [ ] Every text says what the owner wants, in both languages
-  - [ ] The menu and the "RO | EN" button
-  - [ ] Projects: filters, project page and demo button (only with a card present)
-  - [ ] The contact form and the review page
-  - [ ] The devlog post
-  - [ ] Every link on the links page opens the right profile
+  - [x] The menu and the "RO | EN" button
+  - [x] Projects: filters, project page and demo button (only with a card present)
+  - [x] The contact form and the review page
+  - [x] The devlog post
+  - [x] Every link on the links page opens the right profile
 - Known gaps: the photo and the CV layout (T-013); the "Privacy" page (T-009); the 404 page (T-010)
+- Result: run automatically on 2026-12-31 in a visible window, at the owner's request; every step passed (`docs/TEST_REPORT.md`, M2)
+- Still to be confirmed by the owner: the look, the texts, and that the test message arrived by email
 - Fix tasks made from the owner's notes: none
 
 ## OTP-2: The whole site (after T-011)
