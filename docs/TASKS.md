@@ -34,7 +34,7 @@
 - What the owner checks: The menu and the language switch on the laptop
 
 ## T-002: Visual style: amber glass, glitch and scroll animation [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus

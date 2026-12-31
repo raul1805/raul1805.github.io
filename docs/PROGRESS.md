@@ -8,19 +8,19 @@ Current milestone: M1
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-002  Status: Awaiting approval  Branch: task/T-002-visual-style
-Step: 3 of 3 done.
-PR: https://github.com/raul1805/raul1805.github.io/pull/2
+Task: none  Status: —  Branch: main
+Step: —
+PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: the owner checks the look on phone and laptop, then `/approve` or corrections for T-002.
+Next step: T-003, after the owner says "start T-003". It has no questions for the owner.
 
 ## Task status
 | ID | Title | Device | Model | Status |
 |---|---|---|---|---|
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
-| T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Awaiting approval |
+| T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | To do |
 | T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
@@ -46,6 +46,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-002 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/2).
 - 2026-12-31: T-002: The owner chose style A "Whisky": Bricolage Grotesque for titles, Hanken Grotesk for text, amber on dark brown.
 - 2026-12-31: T-002: The glitch plays twice when a page opens and once on hover, not forever: WCAG 2.2.2 asks for a pause button when movement lasts over 5 seconds.
 - 2026-12-31: T-002: Scroll animation is CSS only. A browser without `animation-timeline` shows the cards without movement.
