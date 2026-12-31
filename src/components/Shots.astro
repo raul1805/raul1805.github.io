@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { Shot } from '../data/projects';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  shots: Shot[];
+}
+const { lang, shots } = Astro.props;
+---
+
+<div class="shots">
+  {
+    shots.map(({ image, [lang]: text }) => (
+      <figure style={`--ratio: ${image.width / image.height}`}>
+        <Image src={image} alt={text} widths={[360, 720, 1280]} sizes="(max-width: 48rem) 90vw, 44rem" />
+        {/* The same words as the picture's description, so they are read once. */}
+        <figcaption aria-hidden="true">{text}</figcaption>
+      </figure>
+    ))
+  }
+</div>

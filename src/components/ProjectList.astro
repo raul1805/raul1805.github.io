@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import { categories, projects } from '../data/projects';
+import { pagePath, texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<Page lang={lang} path="/projects/" title={t.projects}>
+  <div class="wrap page">
+    <h1>{t.projects}</h1>
+    <!-- Shown only with JavaScript; without it every project is listed. -->
+    <div class="filters" role="group" aria-label={t.filter}>
+      <button type="button" class="button" data-filter="" aria-pressed="true">{t.all}</button>
+      {
+        categories.map((category) => (
+          <button type="button" class="button" data-filter={category} aria-pressed="false">
+            {t.categories[category]}
+          </button>
+        ))
+      }
+    </div>
+    <p id="filter-status" role="status" data-shown={t.shown} data-soon={t.comingSoon}>{projects.length === 0 && t.comingSoon}</p>
+    <ul class="projects" role="list">
+      {
+        projects.map(({ name, category, path, screenshots: [shot], [lang]: { description } }) => (
+          <li class="card glass" data-category={category}>
+            {shot && <Image src={shot.image} alt="" widths={[360, 720]} sizes="(max-width: 48rem) 90vw, 22rem" />}
+            <p class="kind">{t.category[category]}</p>
+            <h2>
+              <a href={pagePath(lang, path)}>{name}</a>
+            </h2>
+            <p>{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-category]');
+  const status = document.querySelector<HTMLElement>('#filter-status')!;
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      let shown = 0;
+      for (const item of items) {
+        item.hidden = !!button.dataset.filter && item.dataset.category !== button.dataset.filter;
+        if (!item.hidden) shown++;
+      }
+      status.textContent = shown ? `${status.dataset.shown}: ${shown}` : status.dataset.soon!;
+    });
+  }
+</script>

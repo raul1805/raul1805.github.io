@@ -173,7 +173,7 @@
 - What the owner checks: How the button and the glitch look
 
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
-- Status: To do
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -183,11 +183,11 @@
 - Files: `src/components/`, `src/pages/projects/`, `src/pages/ro/projects/`
 - Description and purpose: The main content of the portfolio.
 - Acceptance criteria:
-  - [ ] One project shows a large fixed card; two or more (test cards) show the carousel
-  - [ ] The carousel can be paused by a visible button, and stops on hover, focus and reduced motion
-  - [ ] Filters work with keyboard and screen reader; empty categories show "coming soon"; without JavaScript all projects are listed
-  - [ ] Each project page has screenshots, description, problem, features, technologies and demo link in both languages
-  - [ ] Client versions appear only when listed in the card; otherwise the placeholder is shown for Sellable projects
+  - [x] One project shows a large fixed card; two or more (test cards) show the carousel
+  - [x] The carousel can be paused by a visible button, and stops on hover, focus and reduced motion
+  - [x] Filters work with keyboard and screen reader; empty categories show "coming soon"; without JavaScript all projects are listed
+  - [x] Each project page has screenshots, description, problem, features, technologies and demo link in both languages
+  - [x] Client versions appear only when listed in the card; otherwise the placeholder is shown for Sellable projects
 - Ask the owner before starting: none
 - Internal steps:
   1. Project list with filters

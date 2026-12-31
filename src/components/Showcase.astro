@@ -1,0 +1,84 @@
+---
+// One project: a large fixed card. Two or more: a carousel. Without JavaScript the carousel is a list.
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+import { pagePath, texts, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+---
+
+<div class:list={['card', 'glass', { carousel: projects.length > 1 }]}>
+  <ul class="slides" role="list">
+    {
+      projects.map(({ name, category, path, screenshots: [shot], [lang]: { description } }) => (
+        <li class="slide">
+          {shot && <Image src={shot.image} alt={shot[lang]} widths={[360, 720, 1080]} sizes="(max-width: 48rem) 85vw, 34rem" />}
+          <div>
+            <p class="kind">{t.category[category]}</p>
+            <h3>{name}</h3>
+            <p>{description}</p>
+            <p>
+              <a class="button primary" href={pagePath(lang, path)} aria-label={`${t.seeProject}: ${name}`}>
+                {t.seeProject}
+              </a>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    projects.length > 1 && (
+      <div class="controls" role="group" aria-label={t.projects}>
+        <button type="button" class="button" data-go="-1" aria-label={t.previous}>←</button>
+        <button type="button" class="button" id="pause" data-play={t.play}>{t.pause}</button>
+        <button type="button" class="button" data-go="1" aria-label={t.next}>→</button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.carousel');
+  if (carousel) {
+    const SECONDS = 6;
+    const track = carousel.querySelector<HTMLElement>('.slides')!;
+    const slides = [...track.children] as HTMLElement[];
+    const pause = carousel.querySelector<HTMLButtonElement>('#pause')!;
+    const words = { pause: pause.textContent!, play: pause.dataset.play! };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const mouse = matchMedia('(hover: hover)'); // a touch screen keeps "hover" on after a tap
+    let playing = true;
+    let waited = 0;
+
+    const play = (yes: boolean) => {
+      playing = yes;
+      pause.textContent = yes ? words.pause : words.play;
+    };
+    const go = (step: number) => {
+      const now = Math.round(track.scrollLeft / track.clientWidth);
+      const next = slides[(now + step + slides.length) % slides.length]!;
+      track.scrollTo({ left: next.offsetLeft - slides[0]!.offsetLeft });
+    };
+
+    pause.addEventListener('click', () => play(!playing));
+    for (const arrow of carousel.querySelectorAll<HTMLButtonElement>('[data-go]')) {
+      arrow.addEventListener('click', () => {
+        play(false);
+        go(Number(arrow.dataset.go));
+      });
+    }
+    // Someone who swipes is reading: it goes on only when they press Play.
+    track.addEventListener('pointerdown', () => play(false));
+
+    setInterval(() => {
+      const reading = document.hidden || calm.matches || carousel.querySelector(':focus-visible') || (mouse.matches && carousel.matches(':hover'));
+      if (!playing || reading) waited = 0;
+      else if (++waited >= SECONDS) {
+        waited = 0;
+        go(1);
+      }
+    }, 1000);
+  }
+</script>

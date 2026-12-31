@@ -117,10 +117,48 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
   .steps li:not(:last-child)::before { left: 2.75rem; right: -1.25rem; top: 1.375rem; bottom: auto; width: auto; height: 1px; }
 }
 
+.page { padding-block: clamp(2rem, 6vw, 4rem); }
+.filters { display: none; flex-wrap: wrap; gap: 0.75rem; }
+.js .filters { display: flex; }
+.filters [aria-pressed='true'] { background: var(--accent); color: var(--bg); }
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.projects > li { position: relative; }
+.projects > [hidden] { display: none; }
+.projects h2 { margin: 0 0 0.5rem; font-size: 1.4rem; line-height: 1.2; }
+.projects a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* the whole card opens the project */
+.projects img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 0.75rem; }
+.kind { margin: 0.75rem 0 0.25rem; color: var(--accent-text); font-weight: 650; }
+
+#projects .buttons { margin-top: 1.25rem; gap: 0.75rem 1.5rem; }
+.slides { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.slide { display: grid; gap: 1.5rem 2.5rem; align-items: center; min-width: 0; }
+.slide > * { min-width: 0; }
+@media (max-width: 47.99rem) { .slide { align-content: start; } }
+.slide h3 { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
+.slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 0.75rem; }
+@media (min-width: 48rem) { .slide { grid-template-columns: 1.2fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { #pause { display: none; } } /* nothing moves by itself */
+.controls { display: none; gap: 0.75rem; margin-top: 1.25rem; }
+@media screen {
+  .js .carousel .controls { display: flex; }
+  .js .carousel .slides { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .js .carousel .slide { flex: 0 0 100%; padding: 4px; scroll-snap-align: start; scroll-snap-stop: always; } /* room for the focus outline */
+}
+
+.project h2 { margin-top: 2.5rem; }
+.project li { max-width: 65ch; margin-bottom: 0.4rem; }
+.lead { font-size: 1.2rem; }
+/* Pictures of the same height side by side, whatever their shape; they wrap when there is no room. */
+.shots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; }
+.shots figure { flex: var(--ratio) 1 calc(var(--ratio) * 14rem); max-width: min(100%, calc(var(--ratio) * 30rem)); min-width: 0; margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; }
+.your-logo { display: grid; place-items: center; max-width: 30rem; min-height: 10rem; padding: 1rem; border: 2px dashed var(--accent); border-radius: 1rem; font: 700 1.5rem/1.2 var(--head); text-align: center; }
+.shots figcaption { margin-top: 0.5rem; color: var(--muted); }
+
 footer { padding-block: 2rem; color: var(--muted); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html, .slides { scroll-behavior: smooth; }
 
   /* Glitch: only on the RD logo and the site name. The real text stays still under two
      grey copies with a red and a blue edge: the whole text, and a slice that jumps sideways.
