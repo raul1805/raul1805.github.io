@@ -1,28 +1,71 @@
-/* Plain layout only. The final look comes in T-002. */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+
 :root {
   color-scheme: dark;
-  --bg: #0e0a08;
-  --text: #f1e6d3;
-  --accent: #e8a33d;
-  --line: #4a2c1d;
+  --bg: #150c07;
+  --text: #f6e9d6;
+  --muted: #d3bb9f;
+  --accent: #eba43a;
+  --accent-text: #ffc977; /* small amber text: readable on the light behind glass too */
+  --ember: #b4531f;
+  --line: #ffcf8a38;
+  --solid: #2a1a10;
+  --radius: 1.375rem;
+  --head: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-/* Keeps content clear of the sticky header. Not scroll-padding: that makes the page jump when a header link gets focus. */
-main *, footer * { scroll-margin-top: 5rem; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
-a { color: var(--accent); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 var(--body); overflow-wrap: break-word; }
+h1, h2, h3 { margin: 0 0 1rem; font-family: var(--head); font-weight: 750; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 7.5vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+p { margin: 0 0 1rem; max-width: 65ch; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent-text); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 main:focus { outline: none; }
-.wrap { width: min(70rem, 100%); margin-inline: auto; padding-inline: 1rem; }
+
+/* Warm light behind the glass. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45rem 38rem at 82% 45%, #b4581fb0, transparent 72%),
+    radial-gradient(32rem 26rem at 5% 100%, #7a3512b0, transparent 75%);
+}
+
+/* Solid by default; see-through only where the browser can blur what is behind. */
+.glass { background: var(--solid); border: 1px solid var(--line); border-radius: var(--radius); }
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .glass { background: #ffbe6e14; backdrop-filter: blur(16px); }
+    header .glass { background: #1e120bd9; } /* text scrolls under it */
+  }
+}
+.card { padding: clamp(1.25rem, 4vw, 2rem); }
+
+.button { display: inline-block; padding: 0.7rem 1.4rem; border: 1px solid var(--accent); border-radius: 99px; background: none; color: var(--accent-text); font: 650 1rem/1.4 var(--body); text-decoration: none; cursor: pointer; }
+.button:hover { background: #eba43a26; }
+.button.primary { background: var(--accent); color: var(--bg); }
+.button.primary:hover { background: var(--accent-text); }
+.wrap { width: min(72rem, 100%); margin-inline: auto; padding-inline: 1rem; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: 0.75rem 1rem; background: var(--accent); color: var(--bg); }
 .skip:focus { top: 0.5rem; }
+/* Keeps content clear of the sticky header. Not scroll-padding: that makes the page jump when a header link gets focus. */
+main *, footer * { scroll-margin-top: 6rem; }
 
-header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 4rem; }
-.name { font-weight: 700; text-decoration: none; padding-block: 0.6rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
-nav a { display: block; padding-block: 0.6rem; }
-#menu-button { display: none; padding: 0.6rem 1rem; font: inherit; color: inherit; background: none; border: 1px solid var(--accent); border-radius: 0.5rem; cursor: pointer; }
+header { position: sticky; top: 0.5rem; z-index: 1; margin-top: 0.5rem; }
+.bar { padding-inline: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 3.75rem; }
+.name { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.6rem; color: var(--text); font-weight: 650; text-decoration: none; }
+.logo { color: var(--accent); font: 800 1.4rem/1 var(--head); letter-spacing: -0.04em; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: block; padding-block: 0.6rem; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.3em; }
+#menu-button { display: none; padding: 0.45rem 1.1rem; }
 
 @media (max-width: 48rem) {
   .js #menu-button { display: block; }
@@ -31,6 +74,41 @@ nav a { display: block; padding-block: 0.6rem; }
   .js nav ul { flex-direction: column; padding-bottom: 0.75rem; }
 }
 
+.hero { padding-block: clamp(4rem, 14vh, 9rem) clamp(2rem, 6vh, 4rem); }
+.title { display: inline-block; }
+.hero p { font-size: 1.2rem; max-width: 36ch; }
 section { min-height: 60vh; padding-block: 2rem; }
-footer { padding-block: 2rem; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+footer { padding-block: 2rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Glitch: only on the RD logo and the site name. The real text stays still under two coloured copies.
+     It stops within 5 seconds (WCAG 2.2.2) and comes back once on hover. */
+  .glitch { position: relative; }
+  .glitch::before, .glitch::after { content: attr(data-text) / ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .glitch::before { color: var(--ember); animation: glitch-a 2.4s steps(1) 2; }
+  .glitch::after { color: var(--accent-text); animation: glitch-b 2.4s steps(1) 2; }
+  .name:hover .glitch::before, .glitch:hover::before { animation: glitch-a 2.4s steps(1) 2, glitch-b 2.4s steps(1) -2.1s; }
+  .name:hover .glitch::after, .glitch:hover::after { animation: glitch-b 2.4s steps(1) 2, glitch-a 2.4s steps(1) -2.1s; }
+
+  /* Cards rise as they scroll in. No script: a browser without this feature simply shows them. */
+  @supports (animation-timeline: view()) {
+    .card { animation: rise linear both; }
+    /* Its own rule: in one rule the build merges view() into `animation`, which browsers reject. */
+    main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 14rem); }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 3rem; } }
+@keyframes glitch-a {
+  0%, 97%, 100% { opacity: 0; }
+  88% { opacity: 1; translate: -0.06em 0.02em; clip-path: inset(12% 0 62% 0); }
+  91% { opacity: 1; translate: 0.06em 0; clip-path: inset(58% 0 16% 0); }
+  94% { opacity: 1; translate: -0.05em -0.02em; clip-path: inset(36% 0 44% 0); }
+}
+@keyframes glitch-b {
+  0%, 97%, 100% { opacity: 0; }
+  88% { opacity: 1; translate: 0.06em -0.02em; clip-path: inset(60% 0 10% 0); }
+  91% { opacity: 1; translate: -0.06em 0; clip-path: inset(8% 0 70% 0); }
+  94% { opacity: 1; translate: 0.05em 0.02em; clip-path: inset(76% 0 4% 0); }
+}

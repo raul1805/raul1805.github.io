@@ -9,19 +9,24 @@ const email = 'raulit.1805@gmail.com';
 
 <Page lang={lang} path="/">
   <div class="wrap">
-    <h1>Raul Andrei Duia</h1>
-    <p>{t.title}</p>
+    <div class="hero">
+      <h1><span class="glitch title" data-text="Raul Andrei Duia">Raul Andrei Duia</span></h1>
+      <p>{t.title}</p>
+    </div>
     {
       (['about', 'services', 'projects'] as const).map((id) => (
         <section id={id} aria-labelledby={`${id}-title`}>
           <h2 id={`${id}-title`}>{t[id]}</h2>
-          <p>{t.comingSoon}</p>
+          <div class="card glass"><p>{t.comingSoon}</p></div>
         </section>
       ))
     }
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">{t.contact}</h2>
-      <p>{t.contactText} <a href={`mailto:${email}`}>{email}</a></p>
+      <div class="card glass">
+        <p>{t.contactText}</p>
+        <p><a class="button primary" href={`mailto:${email}`}>{email}</a></p>
+      </div>
     </section>
   </div>
 </Page>

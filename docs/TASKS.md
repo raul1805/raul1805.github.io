@@ -34,7 +34,7 @@
 - What the owner checks: The menu and the language switch on the laptop
 
 ## T-002: Visual style: amber glass, glitch and scroll animation [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Done
 - Milestone: M1
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus
@@ -44,11 +44,11 @@
 - Files: `src/styles/`, `src/components/`, `public/` icon, self-hosted font
 - Description and purpose: The look of the whole site in one place, so later sections only reuse it.
 - Acceptance criteria:
-  - [ ] Dark theme with amber accents; text contrast passes WCAG AA, also over glass
-  - [ ] Glass has a solid fallback
-  - [ ] Glitch appears only on the logo, site name and the chosen small spots
-  - [ ] Sections appear on scroll; with reduced motion or no JavaScript everything is simply visible
-  - [ ] RD monogram as logo and browser icon; fonts come from the site itself
+  - [x] Dark theme with amber accents; text contrast passes WCAG AA, also over glass
+  - [x] Glass has a solid fallback
+  - [x] Glitch appears only on the logo, site name and the chosen small spots
+  - [x] Sections appear on scroll; with reduced motion or no JavaScript everything is simply visible
+  - [x] RD monogram as logo and browser icon; fonts come from the site itself
 - Ask the owner before starting: Which of two or three font and colour samples do you prefer?
 - Internal steps:
   1. Colours, fonts, spacing, RD logo and icon
@@ -105,7 +105,7 @@
 - What the owner checks: The texts in both languages
 
 ## T-005: About me, skills, certificates and CV [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -130,7 +130,7 @@
 - What the owner checks: The text and the skills list
 
 ## T-006: Projects: featured card, carousel, filters and project pages [💻📱 Laptop + Phone]
-- Status: To do
+- Status: In progress
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Opus

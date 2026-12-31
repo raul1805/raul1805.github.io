@@ -36,6 +36,7 @@ for (const p of pages) {
 
   test(`${p.lang}: the switch keeps the page, the section and the query, and saves the choice`, async ({ page }) => {
     await page.goto(`${p.path}?a=1#services`);
+    await expect(page.locator('#services h2')).toBeInViewport(); // the page scrolls there smoothly
     await page.getByRole('link', { name: p.other }).click();
     await page.waitForURL(`**${p.otherPath}?a=1#services`);
     expect(address(page)).toBe(`${p.otherPath}?a=1#services`);
@@ -120,4 +121,18 @@ test('moving through the header with Tab does not scroll the page', async ({ pag
   for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Română' })).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(before);
+});
+
+test('fonts load, and everything comes from the site itself', async ({ page, baseURL }) => {
+  const outside: string[] = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith(baseURL!) && !r.url().startsWith('data:')) outside.push(r.url());
+  });
+  await page.goto('/ro/');
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/['"]/g, ''));
+  });
+  expect(loaded).toEqual(expect.arrayContaining(['Bricolage Grotesque Variable', 'Hanken Grotesk Variable']));
+  expect(outside).toEqual([]);
 });
