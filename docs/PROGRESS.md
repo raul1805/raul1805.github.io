@@ -44,7 +44,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 ## Open questions
 1. Photo and CV files (T-005, T-011)
 2. Skills: used in projects or learning (T-005)
-3. First devlog post: approved with T-008; its date is set again at release (T-012)
+3. First devlog post: approved with T-008; should its date change at release (T-012)?
 4. Web3Forms data agreement annex: to be signed before T-012. Cloudflare account (owner stop in T-009)
 5. The 404 game (T-010)
 
