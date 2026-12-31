@@ -15,6 +15,7 @@ const en = {
   education: 'Education',
   educationText:
     "Postgraduate programme in Applied Computer Science and Programming, Technical University of Cluj-Napoca (2026); bachelor's degree in Journalism, Valahia University of Târgoviște.",
+  cv: { en: 'CV in English', ro: 'CV in Romanian' },
   skills: 'Skills',
   used: 'Used in projects',
   learning: 'Learning',
@@ -31,7 +32,7 @@ const en = {
 };
 
 // A text missing here fails `npm run check`.
-const ro: Record<keyof typeof en, string> = {
+const ro: typeof en = {
   skip: 'Sari la conținut',
   menu: 'Meniu',
   mainNav: 'Principal',
@@ -48,6 +49,7 @@ const ro: Record<keyof typeof en, string> = {
   education: 'Studii',
   educationText:
     'Informatică Aplicată și Programare, program postuniversitar, Universitatea Tehnică din Cluj-Napoca (2026); licență în Jurnalism, Universitatea Valahia din Târgoviște.',
+  cv: { en: 'CV în engleză', ro: 'CV în română' },
   skills: 'Abilități',
   used: 'Folosite în proiecte',
   learning: 'Învăț',

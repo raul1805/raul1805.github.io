@@ -79,7 +79,7 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
 .title { display: inline-block; }
 .hero p { font-size: 1.2rem; max-width: 42ch; }
 .job { color: var(--accent-text); font-weight: 600; }
-.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; }
 section { padding-block: clamp(2rem, 6vw, 4rem); }
 /* The owner's photo, or RD until there is one. */
 .photo { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--accent); border-radius: 50%; background: var(--solid); color: var(--accent); font: 800 0.8rem/1 var(--head); object-fit: cover; }
@@ -90,6 +90,8 @@ section { padding-block: clamp(2rem, 6vw, 4rem); }
 :is(.about, .skills) dt { color: var(--accent-text); font-weight: 650; }
 :is(.about, .skills) dd { margin: 0 0 0.75rem; max-width: 65ch; }
 @media (min-width: 48rem) { .about { grid-template-columns: auto 1fr; align-items: center; } }
+
+.about .buttons { margin-top: 1.25rem; max-width: none; gap: 0.75rem 1.5rem; }
 
 /* Said clearly wherever services are described. */
 .notice { width: fit-content; margin-bottom: 1.5rem; padding: 0.6rem 1.1rem; border: 1px solid var(--accent); border-radius: 1rem; background: var(--solid); }

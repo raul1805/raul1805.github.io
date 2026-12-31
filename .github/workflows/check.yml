@@ -28,5 +28,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # short-lived, only for GitHub's request limit
       - run: npm run check
       - run: npx playwright install --with-deps chromium
-      # Builds the site, then runs the card, browser and axe tests.
+      # Builds the site, then runs the card, photo, browser and axe tests.
       - run: npm test

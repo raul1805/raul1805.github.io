@@ -48,3 +48,19 @@ test('every skill is marked as used or learning, once, and nothing as mastered',
     await expect(page.locator('#certificates')).toContainText(updating);
   }
 });
+
+test('each CV is a working download or says coming soon, and LinkedIn is linked', async ({ page, request }) => {
+  for (const [path, cvs, soon] of [
+    ['/', ['CV in English', 'CV in Romanian'], 'coming soon'],
+    ['/ro/', ['CV în engleză', 'CV în română'], 'în curând'],
+  ] as const) {
+    await page.goto(path);
+    const about = page.locator('#about');
+    for (const cv of cvs) {
+      const link = about.getByRole('link', { name: cv });
+      if (await link.count()) expect((await request.get((await link.getAttribute('href'))!)).headers()['content-type']).toContain('application/pdf');
+      else await expect(about).toContainText(`${cv}: ${soon}`);
+    }
+    await expect(about.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/raul-andrei-duia-273159336/');
+  }
+});

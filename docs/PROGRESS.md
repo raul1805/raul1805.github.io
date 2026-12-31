@@ -9,7 +9,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
 Task: T-005  Status: In progress  Branch: task/T-005-about-skills-cv
-Step: 2 of 3 done. Resume from step 3: CV, LinkedIn and the photo check.
+Step: 3 of 3 done. Final test and pull request left.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
