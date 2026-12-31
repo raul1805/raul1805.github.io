@@ -8,13 +8,13 @@ Current milestone: M2
 Access granted: GitHub, this repository only (see docs/ACCESS.md)
 
 ## Now
-Task: T-004  Status: In progress  Branch: task/T-004-landing-services
-Step: 2 of 3 done. Resume from step 3: How it works, five steps that light up on scroll.
+Task: T-004  Status: Awaiting approval  Branch: task/T-004-landing-services
+Step: 3 of 3 done.
 PR: —
 Screenshots to take on the laptop: none
 Next owner test point: OTP-1, after T-008
 
-Next step: finish T-004
+Next step: the owner checks the texts in both languages, then `/approve` or corrections for T-004.
 
 ## Task status
 | ID | Title | Device | Model | Status |
@@ -22,7 +22,7 @@ Next step: finish T-004
 | T-001 | Site skeleton, languages and automatic checks | 💻📱 Laptop + Phone | Opus | Done |
 | T-002 | Visual style: amber glass, glitch and scroll animation | 💻📱 Laptop + Phone | Opus | Done |
 | T-003 | Project cards read automatically from public demo repositories | 💻📱 Laptop + Phone | Opus | Done |
-| T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | In progress |
+| T-004 | Landing top, Services and How it works | 💻📱 Laptop + Phone | Sonnet | Awaiting approval |
 | T-005 | About me, skills, certificates and CV | 💻📱 Laptop + Phone | Sonnet | To do |
 | T-006 | Projects: featured card, carousel, filters and project pages | 💻📱 Laptop + Phone | Opus | To do |
 | T-007 | Contact form and reviews | 💻📱 Laptop + Phone | Opus | To do |
@@ -48,6 +48,7 @@ Statuses: To do, In progress, Awaiting approval, Changes requested, Done, Blocke
 5. The 404 game (T-010)
 
 ## Decisions and notes
+- 2026-12-31: T-004: The owner approved the texts of the landing top, services and steps in both languages. They are in `src/data/services.ts` and `src/i18n/`.
 - 2026-12-31: FIX-001 approved and merged (PR https://github.com/raul1805/raul1805.github.io/pull/5). Milestone M1 is complete.
 - 2026-12-31: FIX-002: the GitHub rule "Protect live and main" blocks deletion and forced pushes on both branches.
 - 2026-12-31: Milestone M1 tested: all criteria met, four problems found (one medium, three low). See `docs/TEST_REPORT.md`.

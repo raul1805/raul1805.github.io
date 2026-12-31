@@ -87,6 +87,19 @@ section { min-height: 60vh; padding-block: 2rem; }
 .services dt { font: 700 1.3rem/1.25 var(--head); letter-spacing: -0.02em; }
 .services dd { margin: 0.25rem 0 0; max-width: 45ch; }
 
+/* Steps are lit by default; the scroll animation below only starts them dark. */
+.steps { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: flex; gap: 1rem; }
+.steps li, .steps li > div { min-width: 0; } /* lets a long word wrap with enlarged text */
+.steps h3 { margin: 0 0 0.15rem; font-size: 1.3rem; line-height: 1.25; }
+.number { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--accent); border-radius: 50%; background: var(--accent); color: var(--bg); font: 750 1.2rem/1 var(--head); box-shadow: 0 0 1.5rem #eba43a66; }
+.steps li:not(:last-child)::before { content: ''; position: absolute; left: 1.375rem; top: 2.75rem; bottom: -1.25rem; width: 1px; background: var(--accent); }
+@media (min-width: 60rem) {
+  .steps { grid-template-columns: repeat(5, 1fr); }
+  .steps li { flex-direction: column; }
+  .steps li:not(:last-child)::before { left: 2.75rem; right: -1.25rem; top: 1.375rem; bottom: auto; width: auto; height: 1px; }
+}
+
 footer { padding-block: 2rem; color: var(--muted); }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -106,6 +119,11 @@ footer { padding-block: 2rem; color: var(--muted); }
     .card { animation: rise linear both; }
     /* Its own rule: in one rule the build merges view() into `animation`, which browsers reject. */
     main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 14rem); }
+
+    /* The five steps share the timeline of their list, so they light up one after another also when side by side. */
+    .steps { view-timeline: --steps; }
+    .number { animation: light linear both; }
+    .steps .number { animation-timeline: --steps; animation-range: cover calc(15% + var(--i) * 7%) cover calc(22% + var(--i) * 7%); }
   }
 }
 @media print {
@@ -113,7 +131,12 @@ footer { padding-block: 2rem; color: var(--muted); }
   body::before, nav, #menu-button, .skip { display: none !important; }
   header { position: static; }
   section { min-height: 0; }
-  .glass, header .glass, .button.primary { background: none; color: #000; }
+  .glass, header .glass, .button.primary, .number, .notice { background: none; color: #000; }
+}
+@keyframes light {
+  from { background: var(--solid); border-color: var(--line); box-shadow: none; }
+  0%, 49.99% { color: var(--text); } /* the number changes at once, so it never fades into the circle */
+  50%, 100% { color: var(--bg); }
 }
 @keyframes rise { from { opacity: 0; translate: 0 3rem; } }
 @keyframes glitch-a {

@@ -11,3 +11,12 @@ export const services = [
   },
   { en: ['Custom 3D printing', 'Coming soon'], ro: ['Printare 3D personalizată', 'În curând'] },
 ] as const;
+
+/** How it works, in order. */
+export const steps = [
+  { en: ['Contact', 'You tell me what you need'], ro: ['Contact', 'Îmi spui ce ai nevoie'] },
+  { en: ['Quote', 'We agree on the work and the time'], ro: ['Ofertă', 'Stabilim ce fac și în cât timp'] },
+  { en: ['Build', 'I work and show you the progress'], ro: ['Realizare', 'Lucrez și îți arăt progresul'] },
+  { en: ['Delivery', 'You get the tested project'], ro: ['Livrare', 'Primești proiectul testat'] },
+  { en: ['Support', 'I help after delivery too'], ro: ['Suport', 'Te ajut și după livrare'] },
+] as const;

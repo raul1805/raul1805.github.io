@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import HowItWorks from './HowItWorks.astro';
 import Services from './Services.astro';
 import { texts, type Lang } from '../i18n';
 
@@ -24,6 +25,7 @@ const email = 'raulit.1805@gmail.com';
       <div class="card glass"><p>{t.comingSoon}</p></div>
     </section>
     <Services lang={lang} />
+    <HowItWorks lang={lang} />
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">{t.projects}</h2>
       <div class="card glass">

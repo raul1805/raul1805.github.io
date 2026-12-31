@@ -103,7 +103,7 @@
 - What the owner checks: Nothing special
 
 ## T-004: Landing top, Services and How it works [💻📱 Laptop + Phone]
-- Status: In progress
+- Status: Awaiting approval
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
@@ -113,10 +113,10 @@
 - Files: `src/components/`, `src/data/services`, `src/i18n/`
 - Description and purpose: The first thing a possible client sees.
 - Acceptance criteria:
-  - [ ] Name, approved title, short text and buttons to projects and contact
-  - [ ] Services without prices, with the notice about paid orders; PC work with place and remote; 3D printing "coming soon"
-  - [ ] Five steps that light up on scroll, with the notice visible in the same area
-  - [ ] App Store "coming soon"; no Google Play or Steam link without a real page
+  - [x] Name, approved title, short text and buttons to projects and contact
+  - [x] Services without prices, with the notice about paid orders; PC work with place and remote; 3D printing "coming soon"
+  - [x] Five steps that light up on scroll, with the notice visible in the same area
+  - [x] App Store "coming soon"; no Google Play or Steam link without a real page
 - Ask the owner before starting: Do you approve the short service texts in both languages?
 - Internal steps:
   1. Landing top
