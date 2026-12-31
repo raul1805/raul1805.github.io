@@ -78,9 +78,66 @@ for (const width of [320, 1280]) {
   });
 }
 
-test('glass is solid when the visitor asks for less transparency', async ({ page }) => {
+test('glass is solid when the visitor asks for less transparency', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium can simulate this setting');
   const client = await page.context().newCDPSession(page);
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
   await page.goto('/');
   for (const glass of await page.locator('.glass').all()) await expect(glass).toHaveCSS('background-color', 'rgb(42, 26, 16)');
+});
+
+const running = (page: Page) =>
+  page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => (a as CSSAnimation).animationName));
+
+test('glitch is only on the logo and the name, stops within 5 seconds and returns on hover', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('.glitch').allTextContents()).toEqual(['RD', 'Raul Andrei Duia', 'Raul Andrei Duia']);
+  const ends = await page.evaluate(() =>
+    document.getAnimations().filter((a) => (a as CSSAnimation).animationName.startsWith('glitch')).map((a) => Number(a.effect!.getComputedTiming().endTime)),
+  );
+  expect(ends).toHaveLength(6);
+  expect(Math.max(...ends)).toBeLessThan(5000);
+  await page.evaluate(() => document.getAnimations().forEach((a) => (a as CSSAnimation).animationName.startsWith('glitch') && a.finish()));
+  expect((await running(page)).filter((n) => n.startsWith('glitch'))).toEqual([]);
+  await page.locator('h1 .glitch').hover();
+  expect((await running(page)).filter((n) => n.startsWith('glitch'))).toHaveLength(2);
+  await expect(page.getByRole('heading', { level: 1, name: 'Raul Andrei Duia', exact: true })).toBeVisible();
+});
+
+test('cards rise on scroll and are fully visible once reached', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  const cards = page.locator('.card');
+  if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) await expect(cards.last()).toHaveCSS('opacity', '0');
+  for (const card of await cards.all()) {
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(card).toHaveCSS('opacity', '1');
+  }
+  for (const [width, height] of [[320, 568], [1280, 720], [1920, 1200]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('about:blank');
+    await page.goto('/#contact');
+    await expect(cards.last()).toHaveCSS('opacity', '1');
+  }
+});
+
+test('reduced motion: nothing moves and everything is visible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('h1 .glitch').hover();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  for (const card of await page.locator('.card').all()) await expect(card).toHaveCSS('opacity', '1');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every section is visible when scrolled to', async ({ page }) => {
+    await page.goto('/ro/');
+    for (const card of await page.locator('.card').all()) {
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toBeInViewport();
+    }
+    await page.goto('/ro/#contact');
+    await expect(page.locator('#contact .card')).toHaveCSS('opacity', '1');
+  });
 });

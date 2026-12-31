@@ -75,7 +75,40 @@ nav a:hover { color: var(--accent-text); text-decoration: underline; text-underl
 }
 
 .hero { padding-block: clamp(4rem, 14vh, 9rem) clamp(2rem, 6vh, 4rem); }
+.title { display: inline-block; }
 .hero p { font-size: 1.2rem; max-width: 36ch; }
 section { min-height: 60vh; padding-block: 2rem; }
 footer { padding-block: 2rem; color: var(--muted); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Glitch: only on the RD logo and the site name. The real text stays still under two coloured copies.
+     It stops within 5 seconds (WCAG 2.2.2) and comes back once on hover. */
+  .glitch { position: relative; }
+  .glitch::before, .glitch::after { content: attr(data-text) / ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .glitch::before { color: var(--ember); animation: glitch-a 2.4s steps(1) 2; }
+  .glitch::after { color: var(--accent-text); animation: glitch-b 2.4s steps(1) 2; }
+  .name:hover .glitch::before, .glitch:hover::before { animation: glitch-a 2.4s steps(1) 2, glitch-b 2.4s steps(1) -2.1s; }
+  .name:hover .glitch::after, .glitch:hover::after { animation: glitch-b 2.4s steps(1) 2, glitch-a 2.4s steps(1) -2.1s; }
+
+  /* Cards rise as they scroll in. No script: a browser without this feature simply shows them. */
+  @supports (animation-timeline: view()) {
+    .card { animation: rise linear both; }
+    /* Its own rule: in one rule the build merges view() into `animation`, which browsers reject. */
+    main .card { animation-timeline: view(); animation-range: entry 0% entry min(100%, 14rem); }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 3rem; } }
+@keyframes glitch-a {
+  0%, 97%, 100% { opacity: 0; }
+  88% { opacity: 1; translate: -0.06em 0.02em; clip-path: inset(12% 0 62% 0); }
+  91% { opacity: 1; translate: 0.06em 0; clip-path: inset(58% 0 16% 0); }
+  94% { opacity: 1; translate: -0.05em -0.02em; clip-path: inset(36% 0 44% 0); }
+}
+@keyframes glitch-b {
+  0%, 97%, 100% { opacity: 0; }
+  88% { opacity: 1; translate: 0.06em -0.02em; clip-path: inset(60% 0 10% 0); }
+  91% { opacity: 1; translate: -0.06em 0; clip-path: inset(8% 0 70% 0); }
+  94% { opacity: 1; translate: 0.05em 0.02em; clip-path: inset(76% 0 4% 0); }
+}
