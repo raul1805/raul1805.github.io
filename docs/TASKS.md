@@ -225,7 +225,7 @@
 - What the owner checks: Both forms; you change the Web3Forms settings and create the private Google Sheet
 
 ## T-008: Devlog, links page, footer and tip button [💻📱 Laptop + Phone]
-- Status: Awaiting approval
+- Status: Done
 - Milestone: M2
 - Device: 💻📱 Laptop + Phone
 - Recommended model: Sonnet
