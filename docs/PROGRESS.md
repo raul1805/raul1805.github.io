@@ -10,7 +10,7 @@ Access granted: GitHub, this repository only (see docs/ACCESS.md)
 ## Now
 Task: M2 milestone test  Status: Awaiting approval  Branch: task/M2-test-report
 Step: test done, report written
-PR: —
+PR: https://github.com/raul1805/raul1805.github.io/pull/12
 Screenshots to take on the laptop: none
 Next owner test point: OTP-2, after T-011
 
